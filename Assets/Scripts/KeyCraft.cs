@@ -63,7 +63,15 @@ public class KeyCraft : MonoBehaviour {
         }
 
         if (craftedKeyObject != null) {
-            craftedKeyObject.SetActive(true);
+            GameObject spawnedKey = Instantiate(
+                craftedKeyObject,
+                transform.position + transform.up * 0.6f + transform.right * -0.8f + transform.right * -0.1f,
+                Quaternion.Euler(270f, 90f, 0f)
+            );
+
+            spawnedKey.name = "GateKey";
+            spawnedKey.transform.localScale = Vector3.one * 0.8f;
+            spawnedKey.SetActive(true);     
         }
 
         keyCrafted = true;
