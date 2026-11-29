@@ -1,18 +1,29 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class MonsterMovement : MonoBehaviour {
     [Header("Movement")]
-    [SerializeField] private float patrolSpeed = 2f;
-    [SerializeField] private float chaseSpeed = 4f;
+    [SerializeField] private float patrolSpeed = 2.5f;
+    [SerializeField] private float chaseSpeed = 4.5f;
 
     [Header("Detection")]
-    [SerializeField] private float detectionDistance = 12f;
-    [SerializeField] private float loseDistance = 18f;
+    [SerializeField] private float detectionDistance = 16f;
+    [SerializeField] private float loseDistance = 20f;
+
+    [Header("Attack")]
+    [SerializeField] private float attackDistance = 2f;
+    [SerializeField] private float attackCooldown = 1.5f;
 
     [Header("Patrol")]
     [SerializeField] private Transform[] patrolPoints;
     [SerializeField] private float pointStopDistance = 1f;
+
+    [Header("Attack Reaction")]
+    [SerializeField] private float attackHitDelay = .5f;
+
+    [Header("Search")]
+    [SerializeField] private float searchDuration = 6f;
 
     private NavMeshAgent agent;
     private Animator animator;
@@ -20,62 +31,66 @@ public class MonsterMovement : MonoBehaviour {
 
     private int currentPatrolPoint;
     private bool chasing;
+    private bool searching;
+    private bool hasCaughtPlayer;
+    private bool attackInProgress;
 
-    private void Awake() {
+    private float searchTimer;
+    private float nextAttackTime;
+    private Vector3 lastKnownPlayerPosition;
+
+    private void Awake(){
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
     }
 
-    private void Start() {
-        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+    private void Start(){
+        GameObject playerObject =
+            GameObject.FindGameObjectWithTag("Player");
 
-        if (playerObject != null) {
+        if (playerObject != null){
             player = playerObject.transform;
-        }
-        else {
+        } else {
             Debug.LogError("Monster could not find an object tagged Player.");
+            return;
         }
 
         if (!agent.isOnNavMesh) {
             Debug.LogError("The Hound is not standing on the NavMesh.");
             return;
         }
-
         agent.speed = patrolSpeed;
         MoveToNextPatrolPoint();
     }
 
-    private void Update() {
-        if (!agent.isOnNavMesh) {
+    private void Update(){
+        if (!agent.isOnNavMesh || player == null){
             return;
         }
+        float distanceToPlayer = Vector3.Distance(transform.position,player.position);
 
-        if (player != null) {
-            float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-
-            if (!chasing && distanceToPlayer <= detectionDistance) {
-                StartChasing();
-            }
-            else if (chasing && distanceToPlayer > loseDistance) {
-                StopChasing();
-            }
+        if (!chasing && !searching && distanceToPlayer <= detectionDistance){
+            StartChasing();
+        } else if (chasing && distanceToPlayer > loseDistance) {
+            BeginSearching();
         }
 
         if (chasing) {
-            ChasePlayer();
+            ChasePlayer(distanceToPlayer);
+        } else if (searching) {
+            SearchForPlayer();
         } else {
             Patrol();
         }
 
-        if (animator != null) {
-            animator.SetFloat("Speed", agent.velocity.magnitude);
-        }
+        if (animator != null)
+            animator.SetFloat( "Speed", agent.velocity.magnitude);
+        
     }
 
     private void Patrol() {
-        if (patrolPoints == null || patrolPoints.Length == 0) {
+        if (patrolPoints == null || patrolPoints.Length == 0)
             return;
-        }
 
         if (!agent.pathPending && agent.remainingDistance <= pointStopDistance) {
             currentPatrolPoint = (currentPatrolPoint + 1) % patrolPoints.Length;
@@ -84,33 +99,110 @@ public class MonsterMovement : MonoBehaviour {
     }
 
     private void MoveToNextPatrolPoint() {
-        if (patrolPoints == null || patrolPoints.Length == 0 || !agent.isOnNavMesh) {
+        if (patrolPoints == null || patrolPoints.Length == 0 ||!agent.isOnNavMesh)
             return;
-        }
 
+        agent.isStopped = false;
         agent.speed = patrolSpeed;
         agent.SetDestination( patrolPoints[currentPatrolPoint].position);
     }
 
-    private void StartChasing() {
+    private void StartChasing(){
+        searching = false;
         chasing = true;
+        agent.isStopped = false;
         agent.speed = chaseSpeed;
 
         Debug.Log("Hound started chasing the player.");
     }
 
-    private void ChasePlayer() {
-        if (player != null) {
-            agent.SetDestination(player.position);
+    private void ChasePlayer(float distanceToPlayer) {
+        lastKnownPlayerPosition = player.position;
+        if (distanceToPlayer <= attackDistance) {
+            agent.isStopped = true;
+            agent.ResetPath();
+            FacePlayerForAttack();
+            TryAttack();
+            return;
         }
+
+        agent.isStopped = false;
+        agent.SetDestination(player.position);
+
+        if (distanceToPlayer > attackDistance + 1f)
+            hasCaughtPlayer = false;
     }
 
-    private void StopChasing() {
+    private void FacePlayerForAttack() {
+        Vector3 directionToPlayer = player.position - transform.position;
+
+        directionToPlayer.y = 0f;
+        if (directionToPlayer.sqrMagnitude < 0.001f)
+            return;
+
+        transform.rotation = Quaternion.LookRotation( directionToPlayer.normalized, Vector3.up);
+    }
+
+    private void TryAttack() {
+        if (hasCaughtPlayer ||attackInProgress ||Time.time < nextAttackTime)
+            return;
+
+        attackInProgress = true;
+        hasCaughtPlayer = true;
+        nextAttackTime = Time.time + attackCooldown;
+
+        agent.isStopped = true;
+        agent.ResetPath();
+
+        if (animator != null)
+            animator.SetTrigger("Attack");
+
+        HoundAttack reaction = player.GetComponent<HoundAttack>();
+
+        if (reaction != null)
+            reaction.ReactToAttack(transform);
+        StartCoroutine(FinishAttack());
+    }
+
+    private IEnumerator FinishAttack() {
+        yield return new WaitForSeconds(attackHitDelay);
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.PlayerCaught();
+
+        attackInProgress = false;
+    }
+
+    private void BeginSearching(){
         chasing = false;
+        searching = true;
+        searchTimer = searchDuration;
+        hasCaughtPlayer = false;
+        agent.isStopped = false;
         agent.speed = patrolSpeed;
+        agent.SetDestination(lastKnownPlayerPosition);
+        Debug.Log( "Hound is searching the player's last known position.");
+    }
 
-        Debug.Log("Hound lost the player and returned to patrol.");
+    private void SearchForPlayer(){
+        if (player == null)
+            return;
 
-        MoveToNextPatrolPoint();
+        float distanceToPlayer = Vector3.Distance( transform.position, player.position);
+
+        if (distanceToPlayer <= detectionDistance){
+            StartChasing();
+            return;
+        }
+
+        searchTimer -= Time.deltaTime;
+
+        bool reachedLastKnownPosition = !agent.pathPending && agent.remainingDistance <= pointStopDistance;
+
+        if (searchTimer <= 0f || reachedLastKnownPosition) {
+            searching = false;
+            MoveToNextPatrolPoint();
+            Debug.Log( "Hound stopped searching and resumed patrol.");
+        }
     }
 }
