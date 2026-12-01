@@ -20,7 +20,7 @@ public class MonsterMovement : MonoBehaviour {
     [SerializeField] private float pointStopDistance = 1f;
 
     [Header("Attack Reaction")]
-    [SerializeField] private float attackHitDelay = .5f;
+    [SerializeField] private float attackHitDelay = .7f;
 
     [Header("Search")]
     [SerializeField] private float searchDuration = 6f;
@@ -157,6 +157,9 @@ public class MonsterMovement : MonoBehaviour {
         if (animator != null)
             animator.SetTrigger("Attack");
 
+        // if (UIManager.Instance != null) 
+        //     UIManager.Instance.ShowBiteScreen();
+        
         HoundAttack reaction = player.GetComponent<HoundAttack>();
 
         if (reaction != null)
@@ -166,6 +169,9 @@ public class MonsterMovement : MonoBehaviour {
 
     private IEnumerator FinishAttack() {
         yield return new WaitForSeconds(attackHitDelay);
+
+        if (UIManager.Instance != null) 
+            UIManager.Instance.ShowBiteScreen();
 
         if (GameManager.Instance != null)
             GameManager.Instance.PlayerCaught();

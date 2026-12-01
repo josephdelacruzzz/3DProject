@@ -44,6 +44,8 @@ public class PickupItem : MonoBehaviour {
         InventoryManager.Instance.AddItem(itemId);
 
         Debug.Log("Collected " + itemId);
+        if (UIManager.Instance != null)
+            UIManager.Instance.MarkItemCollected(itemId);
         gameObject.SetActive(false);
     }
 }

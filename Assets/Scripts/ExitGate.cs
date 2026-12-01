@@ -52,6 +52,9 @@ public class ExitGate : MonoBehaviour {
         }
 
         Debug.Log("Exit gate opened. You escaped!");
+        if (UIManager.Instance != null) {
+            UIManager.Instance.ShowWinScreen();
+        }
     }
 
     private void OnTriggerEnter(Collider other){
