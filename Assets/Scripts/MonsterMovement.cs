@@ -25,6 +25,12 @@ public class MonsterMovement : MonoBehaviour {
     [Header("Search")]
     [SerializeField] private float searchDuration = 6f;
 
+    [Header("Audio")]
+    [SerializeField] private float patrolFootstepInterval = 0.55f;
+    [SerializeField] private float chaseFootstepInterval = 0.35f;
+
+    private float footstepTimer;
+
     private NavMeshAgent agent;
     private Animator animator;
     private Transform player;
@@ -83,6 +89,8 @@ public class MonsterMovement : MonoBehaviour {
             Patrol();
         }
 
+        HandleFootsteps();
+
         if (animator != null)
             animator.SetFloat( "Speed", agent.velocity.magnitude);
         
@@ -112,6 +120,11 @@ public class MonsterMovement : MonoBehaviour {
         chasing = true;
         agent.isStopped = false;
         agent.speed = chaseSpeed;
+        if (Audio.Instance != null) {
+            Audio.Instance.PlayHoundChase(
+                transform
+            );
+        }
 
         Debug.Log("Hound started chasing the player.");
     }
@@ -154,8 +167,6 @@ public class MonsterMovement : MonoBehaviour {
         agent.isStopped = true;
         agent.ResetPath();
 
-        if (animator != null)
-            animator.SetTrigger("Attack");
 
         // if (UIManager.Instance != null) 
         //     UIManager.Instance.ShowBiteScreen();
@@ -164,11 +175,26 @@ public class MonsterMovement : MonoBehaviour {
 
         if (reaction != null)
             reaction.ReactToAttack(transform);
+
+            if (animator != null) {
+    animator.SetTrigger("Attack");
+}
+
+if (Audio.Instance != null) {
+    Audio.Instance.PlayBite();
+}
+        
         StartCoroutine(FinishAttack());
     }
 
     private IEnumerator FinishAttack() {
         yield return new WaitForSeconds(attackHitDelay);
+
+        // if (Audio.Instance != null) {
+        //     Audio.Instance.PlayBite(
+                
+        //     );
+        // }
 
         if (UIManager.Instance != null) 
             UIManager.Instance.ShowBiteScreen();
@@ -209,6 +235,34 @@ public class MonsterMovement : MonoBehaviour {
             searching = false;
             MoveToNextPatrolPoint();
             Debug.Log( "Hound stopped searching and resumed patrol.");
+        }
+    }
+
+    private void HandleFootsteps() {
+        if (attackInProgress ||
+            agent.isStopped ||
+            agent.velocity.sqrMagnitude < 0.01f) {
+            footstepTimer = 0f;
+            return;
+        }
+
+        float interval =
+            chasing
+                ? chaseFootstepInterval
+                : patrolFootstepInterval;
+
+        footstepTimer += Time.deltaTime;
+
+        if (footstepTimer < interval) {
+            return;
+        }
+
+        footstepTimer = 0f;
+
+        if (Audio.Instance != null) {
+            Audio.Instance.PlayHoundFootstep(
+                transform
+            );
         }
     }
 }

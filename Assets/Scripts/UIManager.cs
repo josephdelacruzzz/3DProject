@@ -135,6 +135,10 @@ public class UIManager : MonoBehaviour {
         SetPanel(controlsPanel, false);
         SetPanel(pausePanel, false);
         SetPanel(hudPanel, true);
+        if (Audio.Instance != null) {
+            Audio.Instance.PlayStartGame();
+            Audio.Instance.SetAmbientEnabled(true);
+        }
 
         Time.timeScale = 1f;
         SetGameplayInput();
@@ -166,6 +170,12 @@ public class UIManager : MonoBehaviour {
     public void TogglePause() {
         paused = !paused;
 
+        if (Audio.Instance != null) {
+            Audio.Instance.SetAmbientEnabled(
+                !paused
+            );
+        }
+
         SetPanel(pausePanel, paused);
         Time.timeScale = paused ? 0f : 1f;
 
@@ -178,6 +188,9 @@ public class UIManager : MonoBehaviour {
 
     public void ResumeGame() {
         paused = false;
+        if (Audio.Instance != null) {
+            Audio.Instance.SetAmbientEnabled(true);
+        }
 
         SetPanel(pausePanel, false);
         Time.timeScale = 1f;
@@ -236,6 +249,9 @@ public class UIManager : MonoBehaviour {
     public void ShowWinScreen() {
         gameStarted = false;
         Time.timeScale = 0f;
+        if (Audio.Instance != null) {
+            Audio.Instance.SetAmbientEnabled(false);
+        }
 
         SetPanel(winPanel, true);
         SetPanel(pausePanel, false);
@@ -246,6 +262,9 @@ public class UIManager : MonoBehaviour {
     public void ShowGameOverScreen() {
         gameStarted = false;
         Time.timeScale = 0f;
+        if (Audio.Instance != null) {
+            Audio.Instance.SetAmbientEnabled(false);
+        }
 
         SetPanel(gameOverPanel, true);
         SetPanel(pausePanel, false);

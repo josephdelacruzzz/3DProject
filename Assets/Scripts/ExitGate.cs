@@ -46,6 +46,12 @@ public class ExitGate : MonoBehaviour {
         if (gateBlocker != null)
             gateBlocker.enabled = false;
 
+        if (Audio.Instance != null) {
+            Audio.Instance.PlayGateOpen(
+                transform
+            );
+        }
+
         if (gateAnimator != null) {
             gateAnimator.speed = 1f;
             gateAnimator.Play(openStateName, 0, 0f);

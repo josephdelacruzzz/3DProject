@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: 270b4788475034f38aa78f141d031ac7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - uiClickClip: {fileID: 8300000, guid: a8f3bfcfc9c8747419ec1539903aa1de, type: 3}
+  - startGameClip: {instanceID: 0}
+  - houndChaseClip: {fileID: 8300000, guid: 206cef3e7b42342c89d7853a0d4a4494, type: 3}
+  - houndAttackClip: {fileID: 8300000, guid: 5c37032200eea4bb497f2b3535020b5a, type: 3}
+  - collectOrbClip: {fileID: 8300000, guid: 28081c5f9129040dba16fb4138ce2ba2, type: 3}
+  - collectPieceClip: {fileID: 8300000, guid: 8c02601b9a8ec47498119cd8df7726ac, type: 3}
+  - collectKeyClip: {fileID: 8300000, guid: 27087cd5a044f4bcba597bd721f243fb, type: 3}
+  - doorOpenClip: {fileID: 8300000, guid: 5546bf6f5d30c4d138cc413d25721847, type: 3}
+  - gateOpenClip: {fileID: 8300000, guid: a6872ed3af33142409d03f231c3c978c, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

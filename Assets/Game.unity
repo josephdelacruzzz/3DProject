@@ -6734,6 +6734,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &427890910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6979,6 +6991,87 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 027acf433f47848578137be39d4810b7, type: 3}
   m_PrefabInstance: {fileID: 1556680127}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &450086544
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 450086545}
+  - component: {fileID: 450086546}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &450086545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 450086544}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &450086546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 450086544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 270b4788475034f38aa78f141d031ac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiClickClip: {fileID: 8300000, guid: a8f3bfcfc9c8747419ec1539903aa1de, type: 3}
+  startGameClip: {fileID: 8300000, guid: e9d5002c0463a4772a1f989c0fb5a910, type: 3}
+  houndChaseClip: {fileID: 8300000, guid: 206cef3e7b42342c89d7853a0d4a4494, type: 3}
+  houndAttackClip: {fileID: 8300000, guid: 5c37032200eea4bb497f2b3535020b5a, type: 3}
+  houndFootstepClips:
+  - {fileID: 8300000, guid: 09718f3c6ba924d66936c9a06a726575, type: 3}
+  - {fileID: 8300000, guid: 0a3c0e4263e4c47d99188b264f503835, type: 3}
+  - {fileID: 8300000, guid: e5cb8a7e2f95045b5b7895f43d3bde27, type: 3}
+  - {fileID: 8300000, guid: e0cd0b6c559ee4165835e3a1b9d85ab1, type: 3}
+  - {fileID: 8300000, guid: 6eeccfb4a39504e6faf0b61f2c1e7420, type: 3}
+  - {fileID: 8300000, guid: 03d8e866ea0b943bcbf6fd229ada54de, type: 3}
+  - {fileID: 8300000, guid: 09910f28d0cc941d0b5e83edcb0fbb20, type: 3}
+  - {fileID: 8300000, guid: e8e38cf0444b5495fae4c3d9672a2750, type: 3}
+  playerFootstepClips:
+  - {fileID: 8300000, guid: db59af90ba6ca49b0ac0e388139142be, type: 3}
+  collectOrbClip: {fileID: 8300000, guid: 8c02601b9a8ec47498119cd8df7726ac, type: 3}
+  collectPieceClip: {fileID: 8300000, guid: 28081c5f9129040dba16fb4138ce2ba2, type: 3}
+  collectKeyClip: {fileID: 8300000, guid: 27087cd5a044f4bcba597bd721f243fb, type: 3}
+  doorOpenClip: {fileID: 8300000, guid: 5546bf6f5d30c4d138cc413d25721847, type: 3}
+  gateOpenClip: {fileID: 8300000, guid: a6872ed3af33142409d03f231c3c978c, type: 3}
+  ambientClips:
+  - {fileID: 8300000, guid: dd489e2d095564a31b55bb07d84ae474, type: 3}
+  - {fileID: 8300000, guid: 0fbec84807bd84e5a9cd926dc32284e7, type: 3}
+  - {fileID: 8300000, guid: aaa5e8dc9e3694b7f9aa3e4336ebc7b3, type: 3}
+  ambientVolume: 0.15
+  ambientMinDelay: 12
+  ambientMaxDelay: 25
+  houndFootstepMaxDistance: 22
+  houndAttackMaxDistance: 20
+  playerFootstepMaxDistance: 12
+  doorMaxDistance: 22
+  gateMaxDistance: 35
+  pickupMaxDistance: 12
+  houndChaseVolume: 1
+  houndChaseMinDistance: 8
+  houndChaseMaxDistance: 28
+  biteVolume: 0.85
 --- !u!1001 &451920373
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8689,6 +8782,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1697065746}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: OpenControls
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11753,6 +11858,8 @@ MonoBehaviour:
   walkSpeed: 4
   sprintSpeed: 7
   gravity: -20
+  walkFootstepInterval: 0.55
+  sprintFootstepInterval: 0.35
 --- !u!114 &675243913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14991,6 +15098,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &838654292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15256,7 +15375,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
+  m_VoxelSize: 0.2
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: c8f22e97269ac4fd3bdac6d7c185ac72, type: 2}
   m_BuildHeightMesh: 0
@@ -16271,6 +16390,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1697065746}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: RestartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -18737,6 +18868,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1117830907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19286,6 +19429,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1697065746}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: RestartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -21523,6 +21678,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1281033406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21806,6 +21973,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1697065746}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: ResumeGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -28175,6 +28354,8 @@ MonoBehaviour:
   pointStopDistance: 1
   attackHitDelay: 1
   searchDuration: 6
+  patrolFootstepInterval: 0.55
+  chaseFootstepInterval: 0.35
 --- !u!195 &1697418136
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -32018,6 +32199,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1907497532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35547,6 +35740,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 450086546}
+        m_TargetAssemblyTypeName: Audio, Assembly-CSharp
+        m_MethodName: PlayUIClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2140531245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35607,3 +35812,4 @@ SceneRoots:
   - {fileID: 1673402568}
   - {fileID: 1697065750}
   - {fileID: 1755213585}
+  - {fileID: 450086545}

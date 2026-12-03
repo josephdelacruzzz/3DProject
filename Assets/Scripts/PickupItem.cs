@@ -41,6 +41,12 @@ public class PickupItem : MonoBehaviour {
             return;
 
         collected = true;
+        if (Audio.Instance != null) {
+            Audio.Instance.PlayPickup(
+                itemId,
+                transform
+            );
+        }
         InventoryManager.Instance.AddItem(itemId);
 
         Debug.Log("Collected " + itemId);

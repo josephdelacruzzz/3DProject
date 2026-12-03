@@ -38,6 +38,12 @@ public class RoomDoor : MonoBehaviour
             return;
         }
 
+        if (Audio.Instance != null) {
+            Audio.Instance.PlayDoorOpen(
+                animatedDoor.transform
+            );
+        }
+
         animatedDoor.SendMessage(
             "Activate",
             SendMessageOptions.RequireReceiver
