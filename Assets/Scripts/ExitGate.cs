@@ -8,68 +8,89 @@ public class ExitGate : MonoBehaviour {
 
     private bool playerInside;
     private bool opened;
+    private bool winShown;
 
     private void Start() {
         if (gateAnimator == null)
             return;
-
-        //holds gate at the start of its closed animation.
-        gateAnimator.Play(openStateName, 0, 0f);
+        gateAnimator.Play(openStateName, 0, 0f );
         gateAnimator.speed = 0f;
     }
 
-    private void Update(){
-        if (!playerInside || opened)
+    private void Update() {
+        if (!playerInside)
             return;
 
-        if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
+        if (opened) {
+            UIManager.Instance?.SetInteractionPrompt("Walk out through the gate");
             return;
+        }
 
         InventoryManager inventory = InventoryManager.Instance;
+
+        bool hasGateKey = inventory != null && inventory.HasItem(ItemId.GateKey);
+
+        if (UIManager.Instance != null) {
+            if (hasGateKey) {
+                UIManager.Instance.SetInteractionPrompt("Press E to open the gate");
+            }
+            else {
+                UIManager.Instance.SetInteractionPrompt("You need the completed Gate Key");
+            }
+        }
+
+        if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame) 
+            return;
 
         if (inventory == null) {
             Debug.LogError("InventoryManager could not be found.");
             return;
         }
 
-        if (!inventory.HasItem(ItemId.GateKey)) {
-            Debug.Log("You need the completed Gate Key.");
+        if (!hasGateKey)
             return;
-        }
 
         OpenGate();
     }
 
     private void OpenGate() {
+        if (opened)
+            return;
+
         opened = true;
 
         if (gateBlocker != null)
             gateBlocker.enabled = false;
 
-        if (Audio.Instance != null) {
-            Audio.Instance.PlayGateOpen(
-                transform
-            );
-        }
+        if (Audio.Instance != null)
+            Audio.Instance.PlayGateOpen(transform);
 
         if (gateAnimator != null) {
             gateAnimator.speed = 1f;
-            gateAnimator.Play(openStateName, 0, 0f);
+            gateAnimator.Play(openStateName, 0, 0f );
         }
 
-        Debug.Log("Exit gate opened. You escaped!");
-        if (UIManager.Instance != null) {
-            UIManager.Instance.ShowWinScreen();
-        }
+        UIManager.Instance?.SetInteractionPrompt("Walk out through the gate");
+
+        Debug.Log("Exit gate opened. Walk through the gate.");
     }
 
-    private void OnTriggerEnter(Collider other){
+    private void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Player"))
             playerInside = true;
     }
 
-    private void OnTriggerExit(Collider other){
-        if (other.CompareTag("Player"))
-            playerInside = false;
+    private void OnTriggerExit(Collider other) {
+        if (!other.CompareTag("Player"))
+            return;
+
+        playerInside = false;
+        UIManager.Instance?.ClearInteractionPrompt();
+
+        if (opened && !winShown) {
+            winShown = true;
+            Debug.Log("Player walked through the exit gate.");
+            UIManager.Instance?.ShowWinScreen();
+        }
     }
 }

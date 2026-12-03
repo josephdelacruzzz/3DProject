@@ -20,7 +20,6 @@ public class Audio : MonoBehaviour {
     [SerializeField] private AudioClip collectPieceClip;
     [SerializeField] private AudioClip collectKeyClip;
     
-
     [Header("Doors")]
     [SerializeField] private AudioClip doorOpenClip;
     [SerializeField] private AudioClip gateOpenClip;
@@ -33,26 +32,22 @@ public class Audio : MonoBehaviour {
 
     [Header("3D Audio Distances")]
     [SerializeField] private float houndFootstepMaxDistance = 22f;
-    // [SerializeField] private float houndChaseMaxDistance = 28f;
-    [SerializeField] private float houndAttackMaxDistance = 20f;
+    [SerializeField] private float houndChaseMinDistance = 8f;
+    [SerializeField] private float houndChaseMaxDistance = 45f;
     [SerializeField] private float playerFootstepMaxDistance = 12f;
     [SerializeField] private float doorMaxDistance = 22f;
     [SerializeField] private float gateMaxDistance = 35f;
     [SerializeField] private float pickupMaxDistance = 12f;
 
     [Header("Hound Audio")]
-[SerializeField, Range(0f, 1f)]
-private float houndChaseVolume = 1f;
+    [SerializeField, Range(0f, 1f)] private float houndChaseVolume = 1f;
+    [SerializeField, Range(0f, 1f)] private float biteVolume = 0.85f;
 
-[SerializeField]
-private float houndChaseMinDistance = 8f;
-
-[SerializeField]
-private float houndChaseMaxDistance = 45f;
+    [SerializeField] private AudioClip winClip;
+    [SerializeField] private AudioClip loseClip;
 
     private AudioSource uiSource;
     private AudioSource ambientSource;
-
     private bool ambientEnabled;
     private float ambientTimer;
 
@@ -63,7 +58,6 @@ private float houndChaseMaxDistance = 45f;
         }
 
         Instance = this;
-
         uiSource = Create2DAudioSource("UIAudioSource");
         ambientSource = Create2DAudioSource("AmbientAudioSource");
     }
@@ -73,19 +67,14 @@ private float houndChaseMaxDistance = 45f;
     }
 
     private void Update() {
-        if (!ambientEnabled ||
-            ambientClips == null ||
-            ambientClips.Length == 0 ||
-            Time.timeScale <= 0f) {
+        if (!ambientEnabled || ambientClips == null || ambientClips.Length == 0 ||Time.timeScale <= 0f) 
             return;
-        }
+        
 
         ambientTimer -= Time.deltaTime;
-
-        if (ambientTimer > 0f) {
+        if (ambientTimer > 0f) 
             return;
-        }
-
+        
         if (ambientSource.isPlaying) {
             ambientTimer = 1f;
             return;
@@ -109,10 +98,7 @@ private float houndChaseMaxDistance = 45f;
     }
 
     private void SetNextAmbientTimer() {
-        ambientTimer = Random.Range(
-            ambientMinDelay,
-            ambientMaxDelay
-        );
+        ambientTimer = Random.Range(ambientMinDelay,ambientMaxDelay);
     }
 
     public void SetAmbientEnabled(bool enabled) {
@@ -122,7 +108,6 @@ private float houndChaseMaxDistance = 45f;
             ambientSource.Stop();
             return;
         }
-
         SetNextAmbientTimer();
     }
 
@@ -137,74 +122,32 @@ private float houndChaseMaxDistance = 45f;
     public void PlayRandomAmbient() {
         AudioClip clip = GetRandomClip(ambientClips);
 
-        if (clip == null) {
+        if (clip == null)
             return;
-        }
 
-        ambientSource.PlayOneShot(
-            clip,
-            ambientVolume
-        );
+        ambientSource.PlayOneShot(clip,ambientVolume);
     }
 
-public void PlayHoundChase(Transform soundLocation) {
-    Play3D(
-        houndChaseClip,
-        soundLocation,
-        houndChaseVolume,
-        houndChaseMinDistance,
-        houndChaseMaxDistance
-    );
-}
-
-    // public void PlayHoundAttack(Transform soundLocation) {
-    //     Play3D(
-    //         houndAttackClip,
-    //         soundLocation,
-    //         1f,
-    //         3f,
-    //         houndAttackMaxDistance
-    //     );
-    // }
-
-    [SerializeField, Range(0f, 1f)]
-    private float biteVolume = 0.85f;
+    public void PlayHoundChase(Transform soundLocation) {
+        Play3D(houndChaseClip,soundLocation,houndChaseVolume, houndChaseMinDistance,houndChaseMaxDistance);
+    }
 
     public void PlayBite() {
-        Play2D(
-            houndAttackClip,
-            biteVolume
-        );
+        Play2D(houndAttackClip,biteVolume);
     }
 
     public void PlayHoundFootstep(Transform soundLocation) {
         AudioClip clip = GetRandomClip(houndFootstepClips);
-
-        Play3D(
-            clip,
-            soundLocation,
-            0.9f,
-            2f,
-            houndFootstepMaxDistance
-        );
+        Play3D(clip,soundLocation, 1f, 4f, 30f);
     }
 
     public void PlayPlayerFootstep(Transform soundLocation) {
         AudioClip clip = GetRandomClip(playerFootstepClips);
 
-        Play3D(
-            clip,
-            soundLocation,
-            0.65f,
-            2f,
-            playerFootstepMaxDistance
-        );
+        Play3D(clip, soundLocation,0.15f,2f, playerFootstepMaxDistance);
     }
 
-    public void PlayPickup(
-        ItemId itemId,
-        Transform soundLocation
-    ) {
+    public void PlayPickup(ItemId itemId, Transform soundLocation ) {
         AudioClip clip = null;
 
         switch (itemId) {
@@ -225,102 +168,62 @@ public void PlayHoundChase(Transform soundLocation) {
                 break;
         }
 
-        Play3D(
-            clip,
-            soundLocation,
-            0.9f,
-            2f,
-            pickupMaxDistance
-        );
+        Play3D(clip, soundLocation, 0.9f, 2f,pickupMaxDistance);
     }
 
     public void PlayDoorOpen(Transform soundLocation) {
-        Play3D(
-            doorOpenClip,
-            soundLocation,
-            1f,
-            3f,
-            doorMaxDistance
-        );
+        Play3D(doorOpenClip, soundLocation, 1f, 3f, doorMaxDistance);
     }
 
     public void PlayGateOpen(Transform soundLocation) {
-        Play3D(
-            gateOpenClip,
-            soundLocation,
-            1f,
-            4f,
-            gateMaxDistance
-        );
+        Play3D(gateOpenClip,soundLocation,1f, 4f,gateMaxDistance);
     }
 
-    private void Play2D(
-        AudioClip clip,
-        float volume
-    ) {
-        if (clip == null || uiSource == null) {
+    private void Play2D(AudioClip clip,float volume) {
+        if (clip == null || uiSource == null)
             return;
-        }
-
-        uiSource.PlayOneShot(
-            clip,
-            volume
-        );
+        uiSource.PlayOneShot(clip,volume);
     }
 
-    private void Play3D(
-        AudioClip clip,
-        Transform soundLocation,
-        float volume,
-        float minDistance,
-        float maxDistance
-    ) {
-        if (clip == null || soundLocation == null) {
+    private void Play3D(AudioClip clip,Transform soundLocation,float volume, float minDistance, float maxDistance) {
+        if (clip == null || soundLocation == null)
             return;
-        }
 
-        GameObject audioObject =
-            new GameObject("Temporary3DAudio");
-
-        audioObject.transform.position =
-            soundLocation.position;
-
-        AudioSource source =
-            audioObject.AddComponent<AudioSource>();
+        GameObject audioObject = new GameObject("3DAudio");
+        audioObject.transform.position =soundLocation.position;
+        AudioSource source = audioObject.AddComponent<AudioSource>();
 
         source.clip = clip;
         source.volume = volume;
         source.playOnAwake = false;
         source.loop = false;
         source.spatialBlend = 1f;
-        source.rolloffMode =
-            AudioRolloffMode.Logarithmic;
+        source.rolloffMode = AudioRolloffMode.Logarithmic;
         source.minDistance = minDistance;
         source.maxDistance = maxDistance;
         source.dopplerLevel = 0f;
 
         source.Play();
-
-        Destroy(
-            audioObject,
-            clip.length + 0.1f
-        );
+        Destroy(audioObject,clip.length + 0.1f);
     }
 
     private AudioClip GetRandomClip(AudioClip[] clips) {
-        if (clips == null || clips.Length == 0) {
+        if (clips == null || clips.Length == 0)
             return null;
-        }
 
         for (int i = 0; i < clips.Length; i++) {
-            AudioClip clip =
-                clips[Random.Range(0, clips.Length)];
-
-            if (clip != null) {
+            AudioClip clip = clips[Random.Range(0, clips.Length)];
+            if (clip != null)
                 return clip;
-            }
         }
-
         return null;
+    }
+
+    public void PlayWin() {
+        Play2D(winClip, 0.85f);
+    }
+
+    public void PlayLose() {
+        Play2D(loseClip, 0.95f);
     }
 }

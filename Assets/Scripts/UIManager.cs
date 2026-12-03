@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 public class UIManager : MonoBehaviour {
     public static UIManager Instance { get; private set; }
@@ -33,6 +34,11 @@ public class UIManager : MonoBehaviour {
     [Header("Bite Screen")]
     [SerializeField] private float biteScreenDuration = 0.45f;
 
+    [Header("Interaction Prompt")]
+    [SerializeField] private GameObject interactionPromptPanel;
+    [SerializeField] private TextMeshProUGUI interactionPromptText;
+
+    private string currentPrompt;
     private static bool startAfterReload;
     private Coroutine biteRoutine;
     private bool gameStarted;
@@ -47,13 +53,11 @@ public class UIManager : MonoBehaviour {
         Instance = this;
         Time.timeScale = 0f;
 
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
         if (playerObject != null) {
             if (playerLook == null)
                 playerLook = playerObject.GetComponent<PlayerLook>();
-
             if (playerMovement == null)
                 playerMovement = playerObject.GetComponent<PlayerMovement>();
         }
@@ -70,14 +74,13 @@ public class UIManager : MonoBehaviour {
         SetPanel(handleIcon, false);
         SetPanel(bladeIcon, false);
         SetPanel(teethIcon, false);
+        ClearInteractionPrompt();
 
         if (GameManager.Instance != null) {
             GameManager.Instance.LivesChanged += UpdateLives;
             UpdateLives(GameManager.Instance.Lives);
         }
-
         SetUIInput();
-
         if (startAfterReload) {
             startAfterReload = false;
             StartGame();
@@ -85,13 +88,10 @@ public class UIManager : MonoBehaviour {
     }
 
     private void Update() {
-        if (!gameStarted ||
-            Keyboard.current == null)
+        if (!gameStarted || Keyboard.current == null)
             return;
-
         if (controlsPanel != null && controlsPanel.activeSelf)
             return;
-
         if (Keyboard.current.escapeKey.wasPressedThisFrame && !IsPanelActive(winPanel) && !IsPanelActive(gameOverPanel))
             TogglePause();
     }
@@ -108,10 +108,8 @@ public class UIManager : MonoBehaviour {
     private void SetUIInput() {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-
         if (playerLook != null)
             playerLook.enabled = false;
-
         if (playerMovement != null)
             playerMovement.enabled = false;
     }
@@ -119,10 +117,8 @@ public class UIManager : MonoBehaviour {
     private void SetGameplayInput() {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-
         if (playerLook != null)
             playerLook.enabled = true;
-
         if (playerMovement != null)
             playerMovement.enabled = true;
     }
@@ -150,30 +146,24 @@ public class UIManager : MonoBehaviour {
         } else {
             SetPanel(mainMenuPanel, false);
         }
-
         SetPanel(controlsPanel, true);
         SetUIInput();
     }
 
     public void CloseControls() {
         SetPanel(controlsPanel, false);
-
         if (gameStarted) {
             SetPanel(pausePanel, true);
         } else {
             SetPanel(mainMenuPanel, true);
         }
-
         SetUIInput();
     }
 
     public void TogglePause() {
         paused = !paused;
-
         if (Audio.Instance != null) {
-            Audio.Instance.SetAmbientEnabled(
-                !paused
-            );
+            Audio.Instance.SetAmbientEnabled(!paused);
         }
 
         SetPanel(pausePanel, paused);
@@ -188,9 +178,8 @@ public class UIManager : MonoBehaviour {
 
     public void ResumeGame() {
         paused = false;
-        if (Audio.Instance != null) {
+        if (Audio.Instance != null)
             Audio.Instance.SetAmbientEnabled(true);
-        }
 
         SetPanel(pausePanel, false);
         Time.timeScale = 1f;
@@ -215,7 +204,6 @@ public class UIManager : MonoBehaviour {
                 }
             }
         }
-
         if (lives <= 0)
             ShowGameOverScreen();
     }
@@ -231,6 +219,8 @@ public class UIManager : MonoBehaviour {
     }
 
     public void ShowBiteScreen() {
+        ClearInteractionPrompt();
+        
         if (biteRoutine != null)
             StopCoroutine(biteRoutine);
 
@@ -239,22 +229,31 @@ public class UIManager : MonoBehaviour {
 
     private IEnumerator BiteScreenRoutine() {
         SetPanel(bitePanel, true);
-
         yield return new WaitForSecondsRealtime(biteScreenDuration);
-
         SetPanel(bitePanel, false);
         biteRoutine = null;
     }
 
     public void ShowWinScreen() {
         gameStarted = false;
+        paused = false;
         Time.timeScale = 0f;
-        if (Audio.Instance != null) {
+        if (Audio.Instance != null)
             Audio.Instance.SetAmbientEnabled(false);
-        }
 
-        SetPanel(winPanel, true);
+        SetPanel(mainMenuPanel, false);
+        SetPanel(controlsPanel, false);
+        SetPanel(hudPanel, false);
         SetPanel(pausePanel, false);
+        SetPanel(bitePanel, false);
+        SetPanel(gameOverPanel, false);
+        ClearInteractionPrompt();
+        if (!IsPanelActive(winPanel) && Audio.Instance != null)
+            Audio.Instance.PlayWin();
+        SetPanel(winPanel, true);
+
+        if (Audio.Instance != null)
+            Audio.Instance.SetAmbientEnabled(false);
 
         SetUIInput();
     }
@@ -262,13 +261,13 @@ public class UIManager : MonoBehaviour {
     public void ShowGameOverScreen() {
         gameStarted = false;
         Time.timeScale = 0f;
-        if (Audio.Instance != null) {
+        if (Audio.Instance != null)
             Audio.Instance.SetAmbientEnabled(false);
-        }
+        if (!IsPanelActive(gameOverPanel) && Audio.Instance != null)
+            Audio.Instance.PlayLose();
 
         SetPanel(gameOverPanel, true);
         SetPanel(pausePanel, false);
-
         SetUIInput();
     }
 
@@ -293,5 +292,18 @@ public class UIManager : MonoBehaviour {
     private void OnDestroy() {
         if (GameManager.Instance != null)
             GameManager.Instance.LivesChanged -= UpdateLives;
+    }
+
+    public void SetInteractionPrompt(string message) {
+        if (interactionPromptPanel == null || interactionPromptText == null) {
+            return;
+        }
+
+        interactionPromptText.text = message;
+        interactionPromptPanel.SetActive(!string.IsNullOrWhiteSpace(message));
+    }
+
+    public void ClearInteractionPrompt() {
+        SetInteractionPrompt(string.Empty);
     }
 }

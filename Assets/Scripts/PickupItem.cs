@@ -9,11 +9,16 @@ public class PickupItem : MonoBehaviour {
     private bool collected;
 
     private void Update() {
-        if (!requirePressE || !playerInRange || collected || Keyboard.current == null) 
+        if (!requirePressE || !playerInRange || collected)
             return;
 
-        if (Keyboard.current.eKey.wasPressedThisFrame) 
-            CollectItem();
+        if (UIManager.Instance != null)
+            UIManager.Instance.SetInteractionPrompt( "Press E to pick up the Gate Key");
+
+        if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
+            return;
+
+        CollectItem();
     }
 
     private void OnTriggerEnter(Collider other) {
@@ -21,37 +26,36 @@ public class PickupItem : MonoBehaviour {
             return;
 
         playerInRange = true;
-
-        if (requirePressE) {
-            Debug.Log("Press E to pick up " + itemId);
-        } else {
+        if (!requirePressE)
             CollectItem();
-        }
     }
 
     private void OnTriggerExit(Collider other) {
-        if (!other.CompareTag("Player"))
+        if (!other.CompareTag("Player")) 
             return;
 
         playerInRange = false;
+        UIManager.Instance?.ClearInteractionPrompt();
     }
 
+
     private void CollectItem() {
-        if (collected || InventoryManager.Instance == null)
+        if (collected || InventoryManager.Instance == null) 
             return;
 
         collected = true;
-        if (Audio.Instance != null) {
-            Audio.Instance.PlayPickup(
-                itemId,
-                transform
-            );
-        }
-        InventoryManager.Instance.AddItem(itemId);
+        UIManager.Instance?.ClearInteractionPrompt();
 
+        if (Audio.Instance != null) 
+            Audio.Instance.PlayPickup(itemId, transform);
+    
+
+        InventoryManager.Instance.AddItem(itemId);
         Debug.Log("Collected " + itemId);
+
         if (UIManager.Instance != null)
             UIManager.Instance.MarkItemCollected(itemId);
+
         gameObject.SetActive(false);
     }
 }

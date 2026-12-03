@@ -1,67 +1,67 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class RoomDoor : MonoBehaviour
-{
+public class RoomDoor : MonoBehaviour {
     [SerializeField] private ItemId requiredKey;
     [SerializeField] private GameObject animatedDoor;
+    [SerializeField] private string missingItemMessage = "You need the orb to open this door.";
 
     private bool playerInside;
     private bool opened;
 
-    private void Update()
-    {
-        if (!playerInside || opened)
+    private void Update() {
+        if (!playerInside || opened) {
             return;
-
-        if (Keyboard.current == null ||
-            !Keyboard.current.eKey.wasPressedThisFrame)
-            return;
+        }
 
         InventoryManager inventory = InventoryManager.Instance;
 
-        if (inventory == null)
-        {
+        bool hasRequiredItem = inventory != null && inventory.HasItem(requiredKey);
+
+        if (UIManager.Instance != null) {
+            if (hasRequiredItem) {
+                UIManager.Instance.SetInteractionPrompt("Press E to open door");
+            } else {
+                UIManager.Instance.SetInteractionPrompt(missingItemMessage);
+            }
+        }
+
+        if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
+            return;
+
+        if (inventory == null) {
             Debug.LogError("InventoryManager could not be found.");
             return;
         }
 
-        if (!inventory.HasItem(requiredKey))
-        {
-            Debug.Log("This room is locked.");
+        if (!hasRequiredItem)
             return;
-        }
 
-        if (animatedDoor == null)
-        {
+        if (animatedDoor == null) {
             Debug.LogError("Animated Door has not been assigned.");
             return;
         }
 
-        if (Audio.Instance != null) {
-            Audio.Instance.PlayDoorOpen(
-                animatedDoor.transform
-            );
-        }
+        if (Audio.Instance != null) 
+            Audio.Instance.PlayDoorOpen(animatedDoor.transform);
+        
 
-        animatedDoor.SendMessage(
-            "Activate",
-            SendMessageOptions.RequireReceiver
-        );
-
+        animatedDoor.SendMessage("Activate",SendMessageOptions.RequireReceiver);
         opened = true;
+        UIManager.Instance?.ClearInteractionPrompt();
         Debug.Log("Room unlocked.");
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
+    private void OnTriggerEnter(Collider other){
         if (other.CompareTag("Player"))
             playerInside = true;
     }
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
-            playerInside = false;
+    private void OnTriggerExit(Collider other) {
+        if (!other.CompareTag("Player"))
+            return;
+
+        playerInside = false;
+        UIManager.Instance?.ClearInteractionPrompt();
     }
 }

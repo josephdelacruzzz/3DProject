@@ -5,7 +5,7 @@ public class KeyCraft : MonoBehaviour {
     [SerializeField] private GameObject craftedKeyObject;
     [SerializeField] private ItemId handleItem = ItemId.KeyHandle;
     [SerializeField] private ItemId bladeItem = ItemId.KeyBlade;
-    [SerializeField] private ItemId teethItem = ItemId.KeyTeeth;
+    [SerializeField] private ItemId teethItem =ItemId.KeyTeeth;
 
     private bool playerInRange;
     private bool keyCrafted;
@@ -18,27 +18,40 @@ public class KeyCraft : MonoBehaviour {
     private void Update() {
         if (!playerInRange || keyCrafted)
             return;
-        if (Keyboard.current == null) 
-            return;
-        if (Keyboard.current.eKey.wasPressedThisFrame)
-            CraftKey();
-    }
 
-    private void OnTriggerEnter(Collider other){
-        if (!other.CompareTag("Player"))
-            return;
-        playerInRange = true;
-        Debug.Log("Press E to craft the GateKey.");
-    }
-
-    private void OnTriggerExit(Collider other){
-        if (!other.CompareTag("Player"))
-            return;
-        playerInRange = false;
-    }
-
-    private void CraftKey(){
         InventoryManager inventory = InventoryManager.Instance;
+        bool hasAllPieces = inventory != null && inventory.HasItem(handleItem) && inventory.HasItem(bladeItem) && inventory.HasItem(teethItem);
+
+        if (UIManager.Instance != null) {
+            if (hasAllPieces) {
+                UIManager.Instance.SetInteractionPrompt("Press E to craft the Gate Key");
+            } else {
+                UIManager.Instance.SetInteractionPrompt("You need all three key pieces");
+            }
+        }
+
+        if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
+            return;
+
+        CraftKey();
+    }
+
+    private void OnTriggerEnter(Collider other) {
+        if (other.CompareTag("Player"))
+            playerInRange = true;
+    }
+
+    private void OnTriggerExit(Collider other) {
+        if (!other.CompareTag("Player"))
+            return;
+
+        playerInRange = false;
+        UIManager.Instance?.ClearInteractionPrompt();
+    }
+
+    private void CraftKey() {
+        InventoryManager inventory = InventoryManager.Instance;
+
         if (inventory == null) {
             Debug.LogError("InventoryManager could not be found.");
             return;
@@ -49,19 +62,22 @@ public class KeyCraft : MonoBehaviour {
         bool hasTeeth = inventory.HasItem(teethItem);
 
         if (!hasHandle || !hasBlade || !hasTeeth) {
-            Debug.Log("You need the handle, blade, and teeth before crafting the GateKey.");
+            Debug.Log("You need the handle, blade, and teeth.");
             return;
         }
 
         if (craftedKeyObject != null) {
-            GameObject spawnedKey = Instantiate(craftedKeyObject, transform.position + transform.up * 0.6f + transform.right * -0.5f + transform.forward * -0.1f, Quaternion.Euler(270f, 90f, 0f) );
+            Vector3 spawnPosition = transform.position + transform.up * 0.6f + transform.right * -0.5f + transform.forward * -0.1f;
+            GameObject spawnedKey = Instantiate(craftedKeyObject,spawnPosition, Quaternion.Euler(270f, 90f, 0f));
+
             spawnedKey.name = "GateKey";
             spawnedKey.transform.localScale = Vector3.one * 0.8f;
-            spawnedKey.SetActive(true);     
+            spawnedKey.SetActive(true);
         }
 
         keyCrafted = true;
-        Debug.Log("The three key pieces were combined.");
-        Debug.Log("The GateKey has spawned on the crafting table.");
+        UIManager.Instance?.ClearInteractionPrompt();
+
+        Debug.Log("The Gate Key has spawned on the crafting table.");
     }
 }
