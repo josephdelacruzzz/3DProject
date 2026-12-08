@@ -43,6 +43,15 @@ public class Audio : MonoBehaviour {
     [SerializeField, Range(0f, 1f)] private float houndChaseVolume = 1f;
     [SerializeField, Range(0f, 1f)] private float biteVolume = 0.85f;
 
+    [Header("Pickup Volumes")]
+    [SerializeField, Range(0f, 1f)] private float collectOrbVolume = 0.6f;
+    [SerializeField, Range(0f, 1f)] private float collectPieceVolume = 0.3f;
+    [SerializeField, Range(0f, 1f)] private float collectKeyVolume = 0.5f;
+
+    [Header("Door Volumes")]
+    [SerializeField, Range(0f, 1f)] private float doorOpenVolume = 0.4f;
+    [SerializeField, Range(0f, 1f)] private float gateOpenVolume = 0.6f;
+
     [SerializeField] private AudioClip winClip;
     [SerializeField] private AudioClip loseClip;
 
@@ -138,13 +147,13 @@ public class Audio : MonoBehaviour {
 
     public void PlayHoundFootstep(Transform soundLocation) {
         AudioClip clip = GetRandomClip(houndFootstepClips);
-        Play3D(clip,soundLocation, 1f, 4f, 30f);
+        Play3D(clip,soundLocation, 0.05f, 5f, 30f);
     }
 
     public void PlayPlayerFootstep(Transform soundLocation) {
         AudioClip clip = GetRandomClip(playerFootstepClips);
 
-        Play3D(clip, soundLocation,0.15f,2f, playerFootstepMaxDistance);
+        Play3D(clip, soundLocation,0.05f,1f, 8f);
     }
 
     public void PlayPickup(ItemId itemId, Transform soundLocation ) {
@@ -168,11 +177,11 @@ public class Audio : MonoBehaviour {
                 break;
         }
 
-        Play3D(clip, soundLocation, 0.9f, 2f,pickupMaxDistance);
+        Play3D(clip, soundLocation, 0.2f, 2f,pickupMaxDistance);
     }
 
     public void PlayDoorOpen(Transform soundLocation) {
-        Play3D(doorOpenClip, soundLocation, 1f, 3f, doorMaxDistance);
+        Play3D(doorOpenClip, soundLocation, 0.3f, 3f, doorMaxDistance);
     }
 
     public void PlayGateOpen(Transform soundLocation) {

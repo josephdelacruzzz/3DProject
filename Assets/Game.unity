@@ -7056,14 +7056,7 @@ MonoBehaviour:
   houndChaseClip: {fileID: 8300000, guid: 206cef3e7b42342c89d7853a0d4a4494, type: 3}
   houndAttackClip: {fileID: 8300000, guid: 5c37032200eea4bb497f2b3535020b5a, type: 3}
   houndFootstepClips:
-  - {fileID: 8300000, guid: 09718f3c6ba924d66936c9a06a726575, type: 3}
-  - {fileID: 8300000, guid: 0a3c0e4263e4c47d99188b264f503835, type: 3}
-  - {fileID: 8300000, guid: e5cb8a7e2f95045b5b7895f43d3bde27, type: 3}
-  - {fileID: 8300000, guid: e0cd0b6c559ee4165835e3a1b9d85ab1, type: 3}
-  - {fileID: 8300000, guid: 6eeccfb4a39504e6faf0b61f2c1e7420, type: 3}
-  - {fileID: 8300000, guid: 03d8e866ea0b943bcbf6fd229ada54de, type: 3}
-  - {fileID: 8300000, guid: 09910f28d0cc941d0b5e83edcb0fbb20, type: 3}
-  - {fileID: 8300000, guid: e8e38cf0444b5495fae4c3d9672a2750, type: 3}
+  - {fileID: 8300000, guid: 8d40ae344839d4b15a9af267a37bedec, type: 3}
   playerFootstepClips:
   - {fileID: 8300000, guid: db59af90ba6ca49b0ac0e388139142be, type: 3}
   collectOrbClip: {fileID: 8300000, guid: 8c02601b9a8ec47498119cd8df7726ac, type: 3}
@@ -7081,12 +7074,17 @@ MonoBehaviour:
   houndFootstepMaxDistance: 45
   houndChaseMinDistance: 8
   houndChaseMaxDistance: 28
-  playerFootstepMaxDistance: 5
+  playerFootstepMaxDistance: 1
   doorMaxDistance: 22
   gateMaxDistance: 35
   pickupMaxDistance: 12
   houndChaseVolume: 0.888
   biteVolume: 0.721
+  collectOrbVolume: 0.6
+  collectPieceVolume: 0.3
+  collectKeyVolume: 0.5
+  doorOpenVolume: 0.4
+  gateOpenVolume: 0.6
   winClip: {fileID: 8300000, guid: a520104e0699c4233aaf86609b566068, type: 3}
   loseClip: {fileID: 8300000, guid: 3c7bd4bfb332b4c35bab9c57c9731750, type: 3}
 --- !u!1001 &451920373
@@ -34516,7 +34514,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 4487117637406538853, guid: 9bc8e9dcc88d34cb4874686a0a7f7866, type: 3}
+  - {fileID: 2100000, guid: b34ef7660bc294efba57672be9c95726, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

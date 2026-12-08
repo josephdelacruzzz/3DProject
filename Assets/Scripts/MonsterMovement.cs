@@ -51,8 +51,7 @@ public class MonsterMovement : MonoBehaviour {
     }
 
     private void Start(){
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
         if (playerObject != null){
             player = playerObject.transform;
@@ -120,11 +119,8 @@ public class MonsterMovement : MonoBehaviour {
         chasing = true;
         agent.isStopped = false;
         agent.speed = chaseSpeed;
-        if (Audio.Instance != null) {
-            Audio.Instance.PlayHoundChase(
-                transform
-            );
-        }
+        if (Audio.Instance != null)
+            Audio.Instance.PlayHoundChase(transform);
 
         Debug.Log("Hound started chasing the player.");
     }
@@ -176,26 +172,17 @@ public class MonsterMovement : MonoBehaviour {
         if (reaction != null)
             reaction.ReactToAttack(transform);
 
-            if (animator != null) {
-    animator.SetTrigger("Attack");
-}
+        if (animator != null)
+            animator.SetTrigger("Attack");
 
-if (Audio.Instance != null) {
-    Audio.Instance.PlayBite();
-}
-        
+        if (Audio.Instance != null)
+            Audio.Instance.PlayBite();
+                
         StartCoroutine(FinishAttack());
     }
 
     private IEnumerator FinishAttack() {
         yield return new WaitForSeconds(attackHitDelay);
-
-        // if (Audio.Instance != null) {
-        //     Audio.Instance.PlayBite(
-                
-        //     );
-        // }
-
         if (UIManager.Instance != null) 
             UIManager.Instance.ShowBiteScreen();
 
@@ -228,7 +215,6 @@ if (Audio.Instance != null) {
         }
 
         searchTimer -= Time.deltaTime;
-
         bool reachedLastKnownPosition = !agent.pathPending && agent.remainingDistance <= pointStopDistance;
 
         if (searchTimer <= 0f || reachedLastKnownPosition) {
@@ -239,30 +225,21 @@ if (Audio.Instance != null) {
     }
 
     private void HandleFootsteps() {
-        if (attackInProgress ||
-            agent.isStopped ||
-            agent.velocity.sqrMagnitude < 0.01f) {
+        if (attackInProgress || agent.isStopped || agent.velocity.sqrMagnitude < 0.01f) {
             footstepTimer = 0f;
             return;
         }
 
-        float interval =
-            chasing
-                ? chaseFootstepInterval
-                : patrolFootstepInterval;
-
+        float interval = chasing ? chaseFootstepInterval : patrolFootstepInterval;
         footstepTimer += Time.deltaTime;
 
-        if (footstepTimer < interval) {
+        if (footstepTimer < interval)
             return;
-        }
 
         footstepTimer = 0f;
 
         if (Audio.Instance != null) {
-            Audio.Instance.PlayHoundFootstep(
-                transform
-            );
+            Audio.Instance.PlayHoundFootstep(transform);
         }
     }
 }

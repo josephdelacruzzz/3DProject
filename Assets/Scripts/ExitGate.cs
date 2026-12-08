@@ -33,8 +33,7 @@ public class ExitGate : MonoBehaviour {
         if (UIManager.Instance != null) {
             if (hasGateKey) {
                 UIManager.Instance.SetInteractionPrompt("Press E to open the gate");
-            }
-            else {
+            } else {
                 UIManager.Instance.SetInteractionPrompt("You need the completed Gate Key");
             }
         }
