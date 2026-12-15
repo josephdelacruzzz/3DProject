@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Plays all of the game's sounds
 public class Audio : MonoBehaviour {
     public static Audio Instance { get; private set; }
 
@@ -60,6 +61,7 @@ public class Audio : MonoBehaviour {
     private bool ambientEnabled;
     private float ambientTimer;
 
+    // Create the audio sources for UI and ambience
     private void Awake() {
         if (Instance != null && Instance != this) {
             Destroy(gameObject);
@@ -71,10 +73,12 @@ public class Audio : MonoBehaviour {
         ambientSource = Create2DAudioSource("AmbientAudioSource");
     }
 
+    // Schedule the first ambient sound
     private void Start() {
         SetNextAmbientTimer();
     }
 
+    // Play ambient sounds at random intervals
     private void Update() {
         if (!ambientEnabled || ambientClips == null || ambientClips.Length == 0 ||Time.timeScale <= 0f) 
             return;
@@ -93,6 +97,7 @@ public class Audio : MonoBehaviour {
         SetNextAmbientTimer();
     }
 
+    // Create a non-positional audio source
     private AudioSource Create2DAudioSource(string sourceName) {
         GameObject sourceObject = new GameObject(sourceName);
         sourceObject.transform.SetParent(transform);
@@ -106,10 +111,12 @@ public class Audio : MonoBehaviour {
         return source;
     }
 
+    // Pick a random delay for the next ambient sound
     private void SetNextAmbientTimer() {
         ambientTimer = Random.Range(ambientMinDelay,ambientMaxDelay);
     }
 
+    // Turn ambient sounds on or off
     public void SetAmbientEnabled(bool enabled) {
         ambientEnabled = enabled;
 
@@ -120,14 +127,17 @@ public class Audio : MonoBehaviour {
         SetNextAmbientTimer();
     }
 
+    // Menu button sound
     public void PlayUIClick() {
         Play2D(uiClickClip, 0.8f);
     }
 
+    // Game start sound
     public void PlayStartGame() {
         Play2D(startGameClip, 0.9f);
     }
 
+    // One random ambient sound
     public void PlayRandomAmbient() {
         AudioClip clip = GetRandomClip(ambientClips);
 
@@ -137,25 +147,30 @@ public class Audio : MonoBehaviour {
         ambientSource.PlayOneShot(clip,ambientVolume);
     }
 
+    // Sound when the hound starts chasing
     public void PlayHoundChase(Transform soundLocation) {
         Play3D(houndChaseClip,soundLocation,houndChaseVolume, houndChaseMinDistance,houndChaseMaxDistance);
     }
 
+    // Hound bite sound
     public void PlayBite() {
         Play2D(houndAttackClip,biteVolume);
     }
 
+    // Hound footstep at its position
     public void PlayHoundFootstep(Transform soundLocation) {
         AudioClip clip = GetRandomClip(houndFootstepClips);
         Play3D(clip,soundLocation, 0.05f, 5f, 30f);
     }
 
+    // Player footstep
     public void PlayPlayerFootstep(Transform soundLocation) {
         AudioClip clip = GetRandomClip(playerFootstepClips);
 
         Play3D(clip, soundLocation,0.05f,1f, 8f);
     }
 
+    // Pickup sound, chosen by item type
     public void PlayPickup(ItemId itemId, Transform soundLocation ) {
         AudioClip clip = null;
 
@@ -180,20 +195,24 @@ public class Audio : MonoBehaviour {
         Play3D(clip, soundLocation, 0.2f, 2f,pickupMaxDistance);
     }
 
+    // Door opening sound
     public void PlayDoorOpen(Transform soundLocation) {
         Play3D(doorOpenClip, soundLocation, 0.3f, 3f, doorMaxDistance);
     }
 
+    // Gate opening sound
     public void PlayGateOpen(Transform soundLocation) {
         Play3D(gateOpenClip,soundLocation,1f, 4f,gateMaxDistance);
     }
 
+    // Play a sound that is the same volume everywhere
     private void Play2D(AudioClip clip,float volume) {
         if (clip == null || uiSource == null)
             return;
         uiSource.PlayOneShot(clip,volume);
     }
 
+    // Play a sound at a position in the world
     private void Play3D(AudioClip clip,Transform soundLocation,float volume, float minDistance, float maxDistance) {
         if (clip == null || soundLocation == null)
             return;
@@ -216,6 +235,7 @@ public class Audio : MonoBehaviour {
         Destroy(audioObject,clip.length + 0.1f);
     }
 
+    // Pick a random clip from a list
     private AudioClip GetRandomClip(AudioClip[] clips) {
         if (clips == null || clips.Length == 0)
             return null;
@@ -228,10 +248,12 @@ public class Audio : MonoBehaviour {
         return null;
     }
 
+    // Win sound
     public void PlayWin() {
         Play2D(winClip, 0.85f);
     }
 
+    // Game over sound
     public void PlayLose() {
         Play2D(loseClip, 0.95f);
     }

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+// Tracks lives, respawning and game over
 public class GameManager : MonoBehaviour{
     public static GameManager Instance { get; private set; }
 
@@ -18,6 +19,7 @@ public class GameManager : MonoBehaviour{
 
     public event Action<int> LivesChanged;
 
+    // Make sure there is only one manager and set lives
     private void Awake(){
         if (Instance != null && Instance != this){
             Destroy(gameObject);
@@ -28,6 +30,7 @@ public class GameManager : MonoBehaviour{
         lives = maxLives;
     }
 
+    // Find the player and update the life display
     private void Start(){
         if (player == null) {
             GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
@@ -40,6 +43,7 @@ public class GameManager : MonoBehaviour{
         Debug.Log($"Game started with {lives} lives.");
     }
 
+    // Lose a life, then respawn or end the game
     public void PlayerCaught() {
         if (gameOver)
             return;
@@ -57,6 +61,7 @@ public class GameManager : MonoBehaviour{
         RespawnPlayer();
     }
 
+    // Move the player back to the start
     private void RespawnPlayer() {
         if (player == null || startSpawn == null) {
             Debug.LogError( "GameManager is missing the Player or Start Spawn.");

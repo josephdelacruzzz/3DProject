@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
+// Controls menus, the HUD, pausing and end screens
 public class UIManager : MonoBehaviour {
     public static UIManager Instance { get; private set; }
 
@@ -48,6 +49,7 @@ public class UIManager : MonoBehaviour {
     private bool gameStarted;
     private bool paused;
 
+    // Pause the game until Start is pressed
     private void Awake() {
         if (Instance != null && Instance != this) {
             Destroy(gameObject);
@@ -77,6 +79,7 @@ public class UIManager : MonoBehaviour {
         }
     }
 
+    // Show the main menu and hide everything else
     private void Start() {
         SetPanel(mainMenuPanel, true);
         SetPanel(controlsPanel, false);
@@ -101,6 +104,7 @@ public class UIManager : MonoBehaviour {
         }
     }
 
+    // Handle prompt fading and the Escape key
     private void Update() {
         FadePrompt();
 
@@ -112,15 +116,18 @@ public class UIManager : MonoBehaviour {
             TogglePause();
     }
 
+    // Show or hide a panel safely
     private void SetPanel(GameObject panel, bool active) {
         if (panel != null)
             panel.SetActive(active);
     }
 
+    // Check if a panel is showing
     private bool IsPanelActive(GameObject panel) {
         return panel != null && panel.activeSelf;
     }
 
+    // Free the cursor and stop player controls
     private void SetUIInput() {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -130,6 +137,7 @@ public class UIManager : MonoBehaviour {
             playerMovement.enabled = false;
     }
 
+    // Lock the cursor and enable player controls
     private void SetGameplayInput() {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -139,6 +147,7 @@ public class UIManager : MonoBehaviour {
             playerMovement.enabled = true;
     }
 
+    // Begin playing
     public void StartGame() {
         gameStarted = true;
         paused = false;
@@ -156,6 +165,7 @@ public class UIManager : MonoBehaviour {
         SetGameplayInput();
     }
 
+    // Show the controls screen
     public void OpenControls() {
         if (gameStarted) {
             SetPanel(pausePanel, false);
@@ -166,6 +176,7 @@ public class UIManager : MonoBehaviour {
         SetUIInput();
     }
 
+    // Go back to the previous menu
     public void CloseControls() {
         SetPanel(controlsPanel, false);
         if (gameStarted) {
@@ -176,6 +187,7 @@ public class UIManager : MonoBehaviour {
         SetUIInput();
     }
 
+    // Pause or unpause with Escape
     public void TogglePause() {
         paused = !paused;
         if (Audio.Instance != null) {
@@ -192,6 +204,7 @@ public class UIManager : MonoBehaviour {
         }
     }
 
+    // Resume from the pause menu
     public void ResumeGame() {
         paused = false;
         if (Audio.Instance != null)
@@ -202,6 +215,7 @@ public class UIManager : MonoBehaviour {
         SetGameplayInput();
     }
 
+    // Refresh the heart icons
     private void UpdateLives(int lives) {
         if (lifeHearts != null) {
             for (int i = 0; i < lifeHearts.Length; i++) {
@@ -224,6 +238,7 @@ public class UIManager : MonoBehaviour {
             ShowGameOverScreen();
     }
 
+    // Show the icon for a collected key piece
     public void MarkItemCollected(ItemId itemId) {
         if (itemId == ItemId.KeyHandle) {
             SetPanel(handleIcon, true);
@@ -234,6 +249,7 @@ public class UIManager : MonoBehaviour {
         }
     }
 
+    // Flash the bite screen
     public void ShowBiteScreen() {
         ClearInteractionPrompt();
         
@@ -243,6 +259,7 @@ public class UIManager : MonoBehaviour {
         biteRoutine = StartCoroutine(BiteScreenRoutine());
     }
 
+    // Hide the bite screen after a moment
     private IEnumerator BiteScreenRoutine() {
         SetPanel(bitePanel, true);
         yield return new WaitForSecondsRealtime(biteScreenDuration);
@@ -250,6 +267,7 @@ public class UIManager : MonoBehaviour {
         biteRoutine = null;
     }
 
+    // Stop the game and show the win screen
     public void ShowWinScreen() {
         gameStarted = false;
         paused = false;
@@ -274,6 +292,7 @@ public class UIManager : MonoBehaviour {
         SetUIInput();
     }
 
+    // Stop the game and show the game over screen
     public void ShowGameOverScreen() {
         gameStarted = false;
         Time.timeScale = 0f;
@@ -287,6 +306,7 @@ public class UIManager : MonoBehaviour {
         SetUIInput();
     }
 
+    // Reload and start straight away
     public void RestartGame() {
         startAfterReload = true;
         Time.timeScale = 1f;
@@ -294,6 +314,7 @@ public class UIManager : MonoBehaviour {
         SceneManager.LoadScene( SceneManager.GetActiveScene().name);
     }
 
+    // Reload to the main menu
     public void ReturnToMainMenu() {
         startAfterReload = false;
         Time.timeScale = 1f;
@@ -301,15 +322,18 @@ public class UIManager : MonoBehaviour {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    // Close the game
     public void QuitGame() {
         Application.Quit();
     }
 
+    // Stop listening for life changes
     private void OnDestroy() {
         if (GameManager.Instance != null)
             GameManager.Instance.LivesChanged -= UpdateLives;
     }
 
+    // Set the on-screen prompt text
     public void SetInteractionPrompt(string message) {
         if (interactionPromptPanel == null || interactionPromptText == null) {
             return;
@@ -336,6 +360,7 @@ public class UIManager : MonoBehaviour {
             interactionPromptPanel.SetActive(false);
     }
 
+    // Hide the prompt
     public void ClearInteractionPrompt() {
         SetInteractionPrompt(string.Empty);
     }
