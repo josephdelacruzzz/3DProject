@@ -5,6 +5,8 @@ public class PickupItem : MonoBehaviour {
     [SerializeField] private ItemId itemId;
     [SerializeField] private bool requirePressE = true;
 
+    private static Material sparkleMaterial;
+
     private bool playerInRange;
     private bool collected;
 
@@ -56,6 +58,42 @@ public class PickupItem : MonoBehaviour {
         if (UIManager.Instance != null)
             UIManager.Instance.MarkItemCollected(itemId);
 
+        SpawnSparkle();
         gameObject.SetActive(false);
+    }
+
+    // Short particle burst where the item was picked up (visual only)
+    private void SpawnSparkle() {
+        GameObject sparkle = new GameObject("PickupSparkle");
+        sparkle.transform.position = transform.position;
+
+        ParticleSystem particles = sparkle.AddComponent<ParticleSystem>();
+        particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+        // Match the item's glow colour if it has a light
+        Light itemLight = GetComponentInChildren<Light>();
+
+        ParticleSystem.MainModule main = particles.main;
+        main.duration = 0.5f;
+        main.loop = false;
+        main.startLifetime = 0.6f;
+        main.startSpeed = 1.5f;
+        main.startSize = 0.05f;
+        main.startColor = itemLight != null ? itemLight.color : new Color(1f, 0.85f, 0.4f);
+        main.stopAction = ParticleSystemStopAction.Destroy;
+
+        ParticleSystem.EmissionModule emission = particles.emission;
+        emission.rateOverTime = 0f;
+        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 30) });
+
+        ParticleSystem.ShapeModule shape = particles.shape;
+        shape.shapeType = ParticleSystemShapeType.Sphere;
+        shape.radius = 0.15f;
+
+        if (sparkleMaterial == null)
+            sparkleMaterial = new Material(Shader.Find("Sprites/Default"));
+
+        sparkle.GetComponent<ParticleSystemRenderer>().sharedMaterial = sparkleMaterial;
+        particles.Play();
     }
 }
