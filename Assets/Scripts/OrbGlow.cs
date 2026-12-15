@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Makes an item spin, bob and pulse with light
 public class OrbGlow : MonoBehaviour {
     public float spinSpeed = 45f;
     public float bobHeight = 0.15f;
@@ -12,6 +13,7 @@ public class OrbGlow : MonoBehaviour {
     private float baseIntensity;
     private Vector3 startPos;
 
+    // Remember the starting position and brightness
     private void Start() {
         startPos = transform.localPosition;
 
@@ -28,6 +30,7 @@ public class OrbGlow : MonoBehaviour {
         }
     }
 
+    // Animate the spin, bob and glow
     private void Update() {
         transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f);
         transform.localPosition = startPos + Vector3.up * (Mathf.Sin(Time.time * bobSpeed) * bobHeight);

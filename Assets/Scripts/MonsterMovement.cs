@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
+// The hound's behaviour: patrol, chase, search and attack
 public class MonsterMovement : MonoBehaviour {
     [Header("Movement")]
     [SerializeField] private float patrolSpeed = 2.5f;
@@ -45,11 +46,13 @@ public class MonsterMovement : MonoBehaviour {
     private float nextAttackTime;
     private Vector3 lastKnownPlayerPosition;
 
+    // Cache the navigation agent and animator
     private void Awake(){
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
     }
 
+    // Find the player and begin patrolling
     private void Start(){
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
@@ -68,6 +71,7 @@ public class MonsterMovement : MonoBehaviour {
         MoveToNextPatrolPoint();
     }
 
+    // Pick what the hound should do based on distance to the player
     private void Update(){
         if (!agent.isOnNavMesh || player == null){
             return;
@@ -95,6 +99,7 @@ public class MonsterMovement : MonoBehaviour {
         
     }
 
+    // Walk to the next patrol point after reaching the current one
     private void Patrol() {
         if (patrolPoints == null || patrolPoints.Length == 0)
             return;
@@ -105,6 +110,7 @@ public class MonsterMovement : MonoBehaviour {
         }
     }
 
+    // Head towards the current patrol point
     private void MoveToNextPatrolPoint() {
         if (patrolPoints == null || patrolPoints.Length == 0 ||!agent.isOnNavMesh)
             return;
@@ -114,6 +120,7 @@ public class MonsterMovement : MonoBehaviour {
         agent.SetDestination( patrolPoints[currentPatrolPoint].position);
     }
 
+    // Switch to chase speed and play the chase sound
     private void StartChasing(){
         searching = false;
         chasing = true;
@@ -125,6 +132,7 @@ public class MonsterMovement : MonoBehaviour {
         Debug.Log("Hound started chasing the player.");
     }
 
+    // Follow the player, and attack when close enough
     private void ChasePlayer(float distanceToPlayer) {
         lastKnownPlayerPosition = player.position;
         if (distanceToPlayer <= attackDistance) {
@@ -142,6 +150,7 @@ public class MonsterMovement : MonoBehaviour {
             hasCaughtPlayer = false;
     }
 
+    // Turn to face the player before biting
     private void FacePlayerForAttack() {
         Vector3 directionToPlayer = player.position - transform.position;
 
@@ -152,6 +161,7 @@ public class MonsterMovement : MonoBehaviour {
         transform.rotation = Quaternion.LookRotation( directionToPlayer.normalized, Vector3.up);
     }
 
+    // Start a bite if the cooldown has passed
     private void TryAttack() {
         if (hasCaughtPlayer ||attackInProgress ||Time.time < nextAttackTime)
             return;
@@ -181,6 +191,7 @@ public class MonsterMovement : MonoBehaviour {
         StartCoroutine(FinishAttack());
     }
 
+    // Apply the bite after a short delay
     private IEnumerator FinishAttack() {
         yield return new WaitForSeconds(attackHitDelay);
         if (UIManager.Instance != null) 
@@ -192,6 +203,7 @@ public class MonsterMovement : MonoBehaviour {
         attackInProgress = false;
     }
 
+    // Lost the player: go to where they were last seen
     private void BeginSearching(){
         chasing = false;
         searching = true;
@@ -203,6 +215,7 @@ public class MonsterMovement : MonoBehaviour {
         Debug.Log( "Hound is searching the player's last known position.");
     }
 
+    // Search for a while, then return to patrol
     private void SearchForPlayer(){
         if (player == null)
             return;
@@ -224,6 +237,7 @@ public class MonsterMovement : MonoBehaviour {
         }
     }
 
+    // Play hound footsteps, faster when chasing
     private void HandleFootsteps() {
         if (attackInProgress || agent.isStopped || agent.velocity.sqrMagnitude < 0.01f) {
             footstepTimer = 0f;

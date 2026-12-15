@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
+// Moves an orb between patrol points
 public class OrbMovement : MonoBehaviour
 {
     [Header("Movement")]
@@ -15,11 +16,13 @@ public class OrbMovement : MonoBehaviour
     private int currentPoint = -1;
     private float waitTimer;
 
+    // Cache the navigation agent
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
     }
 
+    // Set up the agent and pick the first point
     private void Start()
     {
         if (!agent.isOnNavMesh)
@@ -37,6 +40,7 @@ public class OrbMovement : MonoBehaviour
         MoveToNextPoint();
     }
 
+    // Wait at each point, then move on
     private void Update()
     {
         if (!agent.isOnNavMesh ||
@@ -63,6 +67,7 @@ public class OrbMovement : MonoBehaviour
         }
     }
 
+    // Choose the next point, randomly or in order
     private void MoveToNextPoint()
     {
         if (patrolPoints == null ||
@@ -126,6 +131,7 @@ public class OrbMovement : MonoBehaviour
         }
     }
 
+    // Show the patrol points in the editor
     private void OnDrawGizmosSelected()
     {
         if (patrolPoints == null)

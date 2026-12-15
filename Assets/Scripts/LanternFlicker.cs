@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Makes a light flicker like a flame
 public class LanternFlicker : MonoBehaviour {
     public float flickerAmount = 0.55f;
     public float flickerSpeed = 12f;
@@ -14,6 +15,7 @@ public class LanternFlicker : MonoBehaviour {
     private float dropoutLeft;
     private float currentDip;
 
+    // Remember the normal brightness and randomise the timing
     private void Start() {
         lantern = GetComponent<Light>();
         baseIntensity = lantern.intensity;
@@ -23,6 +25,7 @@ public class LanternFlicker : MonoBehaviour {
         dropoutTimer = Random.Range(0f, dropoutGap);
     }
 
+    // Flicker smoothly, with an occasional short dim
     private void Update() {
         float noise = Mathf.PerlinNoise(noiseOffset + Time.time * flickerSpeed, 0f);
         float level = 1f - flickerAmount + noise * flickerAmount;
