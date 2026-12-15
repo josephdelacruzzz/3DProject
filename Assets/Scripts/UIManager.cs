@@ -38,6 +38,10 @@ public class UIManager : MonoBehaviour {
     [SerializeField] private GameObject interactionPromptPanel;
     [SerializeField] private TextMeshProUGUI interactionPromptText;
 
+    [SerializeField] private float promptFadeTime = 0.15f;
+
+    private CanvasGroup promptGroup;
+    private bool promptVisible;
     private string currentPrompt;
     private static bool startAfterReload;
     private Coroutine biteRoutine;
@@ -52,6 +56,16 @@ public class UIManager : MonoBehaviour {
 
         Instance = this;
         Time.timeScale = 0f;
+
+        // A CanvasGroup lets the whole prompt panel fade together
+        if (interactionPromptPanel != null) {
+            promptGroup = interactionPromptPanel.GetComponent<CanvasGroup>();
+
+            if (promptGroup == null)
+                promptGroup = interactionPromptPanel.AddComponent<CanvasGroup>();
+
+            promptGroup.alpha = 0f;
+        }
 
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
@@ -88,6 +102,8 @@ public class UIManager : MonoBehaviour {
     }
 
     private void Update() {
+        FadePrompt();
+
         if (!gameStarted || Keyboard.current == null)
             return;
         if (controlsPanel != null && controlsPanel.activeSelf)
@@ -299,8 +315,25 @@ public class UIManager : MonoBehaviour {
             return;
         }
 
-        interactionPromptText.text = message;
-        interactionPromptPanel.SetActive(!string.IsNullOrWhiteSpace(message));
+        promptVisible = !string.IsNullOrWhiteSpace(message);
+
+        // Keep the old text while fading out
+        if (promptVisible) {
+            interactionPromptText.text = message;
+            interactionPromptPanel.SetActive(true);
+        }
+    }
+
+    // Fades the prompt in or out, and hides the panel once fully faded
+    private void FadePrompt() {
+        if (promptGroup == null)
+            return;
+
+        float targetAlpha = promptVisible ? 1f : 0f;
+        promptGroup.alpha = Mathf.MoveTowards(promptGroup.alpha, targetAlpha, Time.unscaledDeltaTime / promptFadeTime);
+
+        if (!promptVisible && promptGroup.alpha <= 0f)
+            interactionPromptPanel.SetActive(false);
     }
 
     public void ClearInteractionPrompt() {
