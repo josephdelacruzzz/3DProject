@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -73,11 +74,38 @@ public class KeyCraft : MonoBehaviour {
             spawnedKey.name = "GateKey";
             spawnedKey.transform.localScale = Vector3.one * 0.8f;
             spawnedKey.SetActive(true);
+            StartCoroutine(RevealKey(spawnedKey.transform));
         }
 
         keyCrafted = true;
         UIManager.Instance?.ClearInteractionPrompt();
 
         Debug.Log("The Gate Key has spawned on the crafting table.");
+    }
+
+    // Grows the new key into place with a fading glow (visual only)
+    private IEnumerator RevealKey(Transform key) {
+        Vector3 fullScale = key.localScale;
+
+        Light glow = new GameObject("KeyGlow").AddComponent<Light>();
+        glow.transform.position = key.position + Vector3.up * 0.2f;
+        glow.type = LightType.Point;
+        glow.color = new Color(1f, 0.8f, 0.35f);
+        glow.range = 3f;
+
+        const float duration = 1f;
+        float elapsed = 0f;
+
+        while (elapsed < duration) {
+            elapsed += Time.deltaTime;
+            float amount = Mathf.Clamp01(elapsed / duration);
+
+            key.localScale = fullScale * Mathf.SmoothStep(0.1f, 1f, amount);
+            glow.intensity = Mathf.Sin(amount * Mathf.PI) * 4f;
+            yield return null;
+        }
+
+        key.localScale = fullScale;
+        Destroy(glow.gameObject);
     }
 }
