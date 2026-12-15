@@ -15,6 +15,12 @@ public class PlayerMovement : MonoBehaviour {
     [SerializeField] private float sprintFovBoost = 8f;
     [SerializeField] private float fovChangeSpeed = 8f;
 
+    [Header("Head Bob")]
+    [SerializeField] private float walkBobHeight = 0.035f;
+    [SerializeField] private float sprintBobHeight = 0.06f;
+
+    private Vector3 cameraStartPosition;
+    private float bobTimer;
     private Camera playerCamera;
     private float normalFov;
     private CharacterController controller;
@@ -27,6 +33,7 @@ public class PlayerMovement : MonoBehaviour {
 
         if (playerCamera != null) {
             normalFov = playerCamera.fieldOfView;
+            cameraStartPosition = playerCamera.transform.localPosition;
         }
     }
 
@@ -89,6 +96,32 @@ public class PlayerMovement : MonoBehaviour {
         );
 
         UpdateSprintFov(isMoving && isSprinting);
+        UpdateHeadBob(isMoving, isSprinting);
+    }
+
+    // Gentle camera bob in time with the footsteps (visual only)
+    private void UpdateHeadBob(bool isMoving, bool isSprinting) {
+        if (playerCamera == null) {
+            return;
+        }
+
+        Vector3 targetPosition = cameraStartPosition;
+
+        if (isMoving && controller.isGrounded) {
+            float stepInterval = isSprinting ? sprintFootstepInterval : walkFootstepInterval;
+            float bobHeight = isSprinting ? sprintBobHeight : walkBobHeight;
+
+            bobTimer += Time.deltaTime * Mathf.PI / stepInterval;
+            targetPosition.y += Mathf.Sin(bobTimer * 2f) * bobHeight * 0.5f;
+        } else {
+            bobTimer = 0f;
+        }
+
+        playerCamera.transform.localPosition = Vector3.Lerp(
+            playerCamera.transform.localPosition,
+            targetPosition,
+            12f * Time.deltaTime
+        );
     }
 
     // Widens the view a little while sprinting (visual only)
