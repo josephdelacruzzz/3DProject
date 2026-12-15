@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// The final gate: open it with the Gate Key to win
 public class ExitGate : MonoBehaviour {
     [SerializeField] private Animator gateAnimator;
     [SerializeField] private Collider gateBlocker;
@@ -10,6 +11,7 @@ public class ExitGate : MonoBehaviour {
     private bool opened;
     private bool winShown;
 
+    // Hold the gate closed on its first animation frame
     private void Start() {
         if (gateAnimator == null)
             return;
@@ -17,6 +19,7 @@ public class ExitGate : MonoBehaviour {
         gateAnimator.speed = 0f;
     }
 
+    // Show a prompt and open the gate when E is pressed
     private void Update() {
         if (!playerInside)
             return;
@@ -52,6 +55,7 @@ public class ExitGate : MonoBehaviour {
         OpenGate();
     }
 
+    // Unblock the path, play the sound and animate the gate
     private void OpenGate() {
         if (opened)
             return;
@@ -74,11 +78,13 @@ public class ExitGate : MonoBehaviour {
         Debug.Log("Exit gate opened. Walk through the gate.");
     }
 
+    // Player is at the gate
     private void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Player"))
             playerInside = true;
     }
 
+    // Leaving after it opened counts as escaping
     private void OnTriggerExit(Collider other) {
         if (!other.CompareTag("Player"))
             return;

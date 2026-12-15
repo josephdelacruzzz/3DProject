@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Crafting table that builds the Gate Key from three pieces
 public class KeyCraft : MonoBehaviour {
     [SerializeField] private GameObject craftedKeyObject;
     [SerializeField] private ItemId handleItem = ItemId.KeyHandle;
@@ -11,11 +12,13 @@ public class KeyCraft : MonoBehaviour {
     private bool playerInRange;
     private bool keyCrafted;
 
+    // Hide the key until it is crafted
     private void Start() {
         if (craftedKeyObject != null)
             craftedKeyObject.SetActive(false);
     }
 
+    // Show a prompt and craft when E is pressed
     private void Update() {
         if (!playerInRange || keyCrafted)
             return;
@@ -37,11 +40,13 @@ public class KeyCraft : MonoBehaviour {
         CraftKey();
     }
 
+    // Player is at the table
     private void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Player"))
             playerInRange = true;
     }
 
+    // Player left the table
     private void OnTriggerExit(Collider other) {
         if (!other.CompareTag("Player"))
             return;
@@ -50,6 +55,7 @@ public class KeyCraft : MonoBehaviour {
         UIManager.Instance?.ClearInteractionPrompt();
     }
 
+    // Check for all pieces, then spawn the Gate Key
     private void CraftKey() {
         InventoryManager inventory = InventoryManager.Instance;
 

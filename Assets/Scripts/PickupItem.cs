@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// An item the player can collect
 public class PickupItem : MonoBehaviour {
     [SerializeField] private ItemId itemId;
     [SerializeField] private bool requirePressE = true;
@@ -10,6 +11,7 @@ public class PickupItem : MonoBehaviour {
     private bool playerInRange;
     private bool collected;
 
+    // Wait for E when the item needs a button press
     private void Update() {
         if (!requirePressE || !playerInRange || collected)
             return;
@@ -23,6 +25,7 @@ public class PickupItem : MonoBehaviour {
         CollectItem();
     }
 
+    // Player is in range: collect now if no button is needed
     private void OnTriggerEnter(Collider other) {
         if (!other.CompareTag("Player"))
             return;
@@ -32,6 +35,7 @@ public class PickupItem : MonoBehaviour {
             CollectItem();
     }
 
+    // Player left: hide the prompt
     private void OnTriggerExit(Collider other) {
         if (!other.CompareTag("Player")) 
             return;
@@ -41,6 +45,7 @@ public class PickupItem : MonoBehaviour {
     }
 
 
+    // Play the sound, save the item and update the HUD
     private void CollectItem() {
         if (collected || InventoryManager.Instance == null) 
             return;

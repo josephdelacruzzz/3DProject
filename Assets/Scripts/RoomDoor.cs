@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// A locked door that opens with the matching item
 public class RoomDoor : MonoBehaviour {
     [SerializeField] private ItemId requiredKey;
     [SerializeField] private GameObject animatedDoor;
@@ -9,6 +10,7 @@ public class RoomDoor : MonoBehaviour {
     private bool playerInside;
     private bool opened;
 
+    // Show a prompt and open the door when E is pressed
     private void Update() {
         if (!playerInside || opened) {
             return;
@@ -52,11 +54,13 @@ public class RoomDoor : MonoBehaviour {
         Debug.Log("Room unlocked.");
     }
 
+    // Player walked up to the door
     private void OnTriggerEnter(Collider other){
         if (other.CompareTag("Player"))
             playerInside = true;
     }
 
+    // Player walked away from the door
     private void OnTriggerExit(Collider other) {
         if (!other.CompareTag("Player"))
             return;
