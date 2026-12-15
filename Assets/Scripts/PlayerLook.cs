@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Mouse look: turns the body left/right and the camera up/down
 public class PlayerLook : MonoBehaviour {
     [SerializeField] private Transform cameraPivot;
     [SerializeField] private float sensitivity = 0.08f;
@@ -9,11 +10,13 @@ public class PlayerLook : MonoBehaviour {
 
     private float pitch;
 
+    // Lock and hide the cursor
     private void Start() {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
+    // Apply mouse movement, limiting how far up or down you can look
     private void Update() {
         if (Mouse.current == null){
             return;

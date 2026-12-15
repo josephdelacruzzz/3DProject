@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Moves the player: walking, sprinting, gravity and footsteps
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour {
     [Header("Movement")]
@@ -27,6 +28,7 @@ public class PlayerMovement : MonoBehaviour {
     private Vector3 verticalVelocity;
     private float footstepTimer;
 
+    // Cache components and remember the camera's starting view
     private void Awake() {
         controller = GetComponent<CharacterController>();
         playerCamera = GetComponentInChildren<Camera>();
@@ -37,6 +39,7 @@ public class PlayerMovement : MonoBehaviour {
         }
     }
 
+    // Read input and move the player every frame
     private void Update() {
         float horizontalInput =
             Input.GetAxisRaw("Horizontal");
@@ -139,6 +142,7 @@ public class PlayerMovement : MonoBehaviour {
         );
     }
 
+    // Play a footstep sound at a steady rhythm while moving
     private void HandleFootsteps(
         bool isMoving,
         bool isSprinting

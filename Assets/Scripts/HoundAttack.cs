@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Camera reaction when the hound attacks from behind
 public class HoundAttack : MonoBehaviour {
     [Header("Camera Reaction")]
     [SerializeField] private Camera playerCamera;
@@ -12,6 +13,7 @@ public class HoundAttack : MonoBehaviour {
 
     private bool reacting;
 
+    // Find the camera and look script if not assigned
     private void Awake() {
         if (playerCamera == null)
             playerCamera = GetComponentInChildren<Camera>();
@@ -20,6 +22,7 @@ public class HoundAttack : MonoBehaviour {
             lookController = GetComponent<PlayerLook>();
     }
 
+    // Start the reaction only if the attacker is behind the player
     public void ReactToAttack(Transform attacker) {
         if (reacting || attacker == null || playerCamera == null)
             return;
@@ -38,6 +41,7 @@ public class HoundAttack : MonoBehaviour {
         StartCoroutine( AttackReactionRoutine(attacker,directionToAttacker));
     }
 
+    // Turn to the hound, look down at it, then give control back
     private IEnumerator AttackReactionRoutine(Transform attacker, Vector3 directionToAttacker){
         reacting = true;
 
