@@ -11,12 +11,23 @@ public class PlayerMovement : MonoBehaviour {
     [SerializeField] private float walkFootstepInterval = 0.55f;
     [SerializeField] private float sprintFootstepInterval = 0.35f;
 
+    [Header("Sprint View")]
+    [SerializeField] private float sprintFovBoost = 8f;
+    [SerializeField] private float fovChangeSpeed = 8f;
+
+    private Camera playerCamera;
+    private float normalFov;
     private CharacterController controller;
     private Vector3 verticalVelocity;
     private float footstepTimer;
 
     private void Awake() {
         controller = GetComponent<CharacterController>();
+        playerCamera = GetComponentInChildren<Camera>();
+
+        if (playerCamera != null) {
+            normalFov = playerCamera.fieldOfView;
+        }
     }
 
     private void Update() {
@@ -75,6 +86,23 @@ public class PlayerMovement : MonoBehaviour {
         HandleFootsteps(
             isMoving,
             isSprinting
+        );
+
+        UpdateSprintFov(isMoving && isSprinting);
+    }
+
+    // Widens the view a little while sprinting (visual only)
+    private void UpdateSprintFov(bool sprinting) {
+        if (playerCamera == null) {
+            return;
+        }
+
+        float targetFov = sprinting ? normalFov + sprintFovBoost : normalFov;
+
+        playerCamera.fieldOfView = Mathf.Lerp(
+            playerCamera.fieldOfView,
+            targetFov,
+            fovChangeSpeed * Time.deltaTime
         );
     }
 
