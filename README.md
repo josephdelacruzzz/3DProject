@@ -28,7 +28,8 @@ The controls use a mouse and keyboard:
 - Key: Three collectible key pieces
 - Crafting Station: Table used to combine the key pieces
 - Final Gate: Exit gate opened with the completed gate key
-- Lighting: Moonlight, campfires, lamps, and a player-held flashlight
+- Lighting: Moonlight, campfires, flickering lanterns along the corridors, and a player-held flashlight
+- Fog: Dark green fog through the maze so the flashlight beam reads and you cannot see the whole corridor at once
 - UI Elements: Lives counter, key pieces icons, main menu, pause menu, win screen, and lose screen
 
 ## Audio Assets
