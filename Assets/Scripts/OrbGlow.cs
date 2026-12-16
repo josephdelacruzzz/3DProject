@@ -33,6 +33,7 @@ public class OrbGlow : MonoBehaviour {
     // Animate the spin, bob and glow
     private void Update() {
         transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f);
+        // localPosition, the key pieces are parented inside the rooms and world position fights that
         transform.localPosition = startPos + Vector3.up * (Mathf.Sin(Time.time * bobSpeed) * bobHeight);
 
         // the 0.65 keeps them from ever going fully dark, you have to be able to spot one down a corridor

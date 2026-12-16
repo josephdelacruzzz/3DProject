@@ -20,6 +20,7 @@ public class LanternFlicker : MonoBehaviour {
     // Remember the normal brightness and randomise the timing
     private void Start() {
         lantern = GetComponent<Light>();
+        // read off the light instead of hardcoded so i can still set lanterns to different brightnesses
         baseIntensity = lantern.intensity;
         // without this every lantern flickers on the same beat and it looks fake
         noiseOffset = Random.Range(0f, 100f);
