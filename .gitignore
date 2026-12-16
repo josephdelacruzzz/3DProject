@@ -23,3 +23,10 @@ MemoryCaptures/
 
 .DS_Store
 Thumbs.db
+
+[Bb]uild/
+[Bb]uilds/
+[Oo]bj/
+*.apk
+*.app
+*.unitypackage
