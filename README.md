@@ -4,7 +4,7 @@
 | Name | Goals |
 | -------- | ------- |
 | Chinmay | Audio, Animations, UI |
-| Daniel | Lighting, Keys |
+| Daniel | Lighting, Fog, Lanterns, Orb and Key Glow |
 | Joseph | Game Flow/Logic, Camera and Player Movement |
 | Darren | Game Design, Enemy AI |
 
