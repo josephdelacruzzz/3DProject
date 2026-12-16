@@ -2,8 +2,10 @@ using UnityEngine;
 
 // Makes a light flicker like a flame
 public class LanternFlicker : MonoBehaviour {
+    // turned these way up for the video, the subtle version did not show up on camera at all
     public float flickerAmount = 0.55f;
     public float flickerSpeed = 12f;
+    // this one is only an average, each lantern randomises either side of it
     public float dropoutGap = 3f;
     public float dropoutLength = 0.2f;
     public float dropoutDip = 0.1f;

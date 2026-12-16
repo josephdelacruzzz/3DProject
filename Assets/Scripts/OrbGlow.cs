@@ -35,6 +35,7 @@ public class OrbGlow : MonoBehaviour {
         transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f);
         transform.localPosition = startPos + Vector3.up * (Mathf.Sin(Time.time * bobSpeed) * bobHeight);
 
+        // the 0.65 keeps them from ever going fully dark, you have to be able to spot one down a corridor
         float pulse = 0.65f + 0.35f * Mathf.Sin(Time.time * pulseSpeed);
         if (orbLight != null) {
             orbLight.intensity = baseIntensity * pulse;
