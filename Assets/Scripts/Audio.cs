@@ -32,10 +32,8 @@ public class Audio : MonoBehaviour {
     [SerializeField] private float ambientMaxDelay = 25f;
 
     [Header("3D Audio Distances")]
-    [SerializeField] private float houndFootstepMaxDistance = 22f;
     [SerializeField] private float houndChaseMinDistance = 8f;
     [SerializeField] private float houndChaseMaxDistance = 45f;
-    [SerializeField] private float playerFootstepMaxDistance = 12f;
     [SerializeField] private float doorMaxDistance = 22f;
     [SerializeField] private float gateMaxDistance = 35f;
     [SerializeField] private float pickupMaxDistance = 12f;
@@ -46,12 +44,6 @@ public class Audio : MonoBehaviour {
 
     [Header("Pickup Volumes")]
     [SerializeField, Range(0f, 1f)] private float collectOrbVolume = 0.6f;
-    [SerializeField, Range(0f, 1f)] private float collectPieceVolume = 0.3f;
-    [SerializeField, Range(0f, 1f)] private float collectKeyVolume = 0.5f;
-
-    [Header("Door Volumes")]
-    [SerializeField, Range(0f, 1f)] private float doorOpenVolume = 0.4f;
-    [SerializeField, Range(0f, 1f)] private float gateOpenVolume = 0.6f;
 
     [SerializeField] private AudioClip winClip;
     [SerializeField] private AudioClip loseClip;

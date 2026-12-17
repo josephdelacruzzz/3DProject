@@ -173,7 +173,6 @@ public class MonsterMovement : MonoBehaviour {
         agent.isStopped = true;
         agent.ResetPath();
 
-
         // if (UIManager.Instance != null) 
         //     UIManager.Instance.ShowBiteScreen();
         

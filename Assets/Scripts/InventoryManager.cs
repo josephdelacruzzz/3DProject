@@ -4,7 +4,6 @@ using UnityEngine;
 // Keeps track of the items the player has
 public class InventoryManager : MonoBehaviour {
     public static InventoryManager Instance { get; private set; }
-
     private readonly HashSet<ItemId> collectedItems = new HashSet<ItemId>();
 
     // Make sure there is only one inventory

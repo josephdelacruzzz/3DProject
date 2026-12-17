@@ -7,8 +7,7 @@ public class Flashlight : MonoBehaviour {
 
     // Press F to toggle the light
     private void Update() {
-        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame) {
+        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
             flashlight.enabled = !flashlight.enabled;
-        }
     }
 }

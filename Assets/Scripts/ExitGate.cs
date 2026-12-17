@@ -30,7 +30,6 @@ public class ExitGate : MonoBehaviour {
         }
 
         InventoryManager inventory = InventoryManager.Instance;
-
         bool hasGateKey = inventory != null && inventory.HasItem(ItemId.GateKey);
 
         if (UIManager.Instance != null) {

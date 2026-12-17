@@ -13,10 +13,8 @@ public class GameManager : MonoBehaviour{
 
     private int lives;
     private bool gameOver;
-
     public int Lives => lives;
     public bool GameOver => gameOver;
-
     public event Action<int> LivesChanged;
 
     // Make sure there is only one manager and set lives

@@ -12,12 +12,10 @@ public class RoomDoor : MonoBehaviour {
 
     // Show a prompt and open the door when E is pressed
     private void Update() {
-        if (!playerInside || opened) {
+        if (!playerInside || opened)
             return;
-        }
 
         InventoryManager inventory = InventoryManager.Instance;
-
         bool hasRequiredItem = inventory != null && inventory.HasItem(requiredKey);
 
         if (UIManager.Instance != null) {
@@ -46,7 +44,6 @@ public class RoomDoor : MonoBehaviour {
 
         if (Audio.Instance != null) 
             Audio.Instance.PlayDoorOpen(animatedDoor.transform);
-        
 
         animatedDoor.SendMessage("Activate",SendMessageOptions.RequireReceiver);
         opened = true;

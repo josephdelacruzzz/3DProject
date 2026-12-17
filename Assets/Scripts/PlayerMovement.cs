@@ -41,135 +41,71 @@ public class PlayerMovement : MonoBehaviour {
 
     // Read input and move the player every frame
     private void Update() {
-        float horizontalInput =
-            Input.GetAxisRaw("Horizontal");
+        float horizontalInput = Input.GetAxisRaw("Horizontal");
+        float verticalInput = Input.GetAxisRaw("Vertical");
+        Vector3 inputDirection = new Vector3( horizontalInput, 0f, verticalInput);
+        inputDirection = Vector3.ClampMagnitude( inputDirection, 1f);
 
-        float verticalInput =
-            Input.GetAxisRaw("Vertical");
+        Vector3 movement = transform.right * inputDirection.x + transform.forward * inputDirection.z;
+        bool isMoving = inputDirection.sqrMagnitude > 0.01f;
+        bool isSprinting = Input.GetKey(KeyCode.LeftShift);
+        float currentSpeed = isSprinting ? sprintSpeed : walkSpeed;
+        controller.Move( movement * currentSpeed * Time.deltaTime);
 
-        Vector3 inputDirection =
-            new Vector3(
-                horizontalInput,
-                0f,
-                verticalInput
-            );
-
-        inputDirection =
-            Vector3.ClampMagnitude(
-                inputDirection,
-                1f
-            );
-
-        Vector3 movement =
-            transform.right * inputDirection.x +
-            transform.forward * inputDirection.z;
-
-        bool isMoving =
-            inputDirection.sqrMagnitude > 0.01f;
-
-        bool isSprinting =
-            Input.GetKey(KeyCode.LeftShift);
-
-        float currentSpeed =
-            isSprinting ? sprintSpeed : walkSpeed;
-
-        controller.Move(
-            movement *
-            currentSpeed *
-            Time.deltaTime
-        );
-
-        if (controller.isGrounded &&
-            verticalVelocity.y < 0f) {
+        if (controller.isGrounded && verticalVelocity.y < 0f)
             verticalVelocity.y = -2f;
-        }
 
-        verticalVelocity.y +=
-            gravity *
-            Time.deltaTime;
+        verticalVelocity.y += gravity * Time.deltaTime;
+        controller.Move(verticalVelocity * Time.deltaTime);
 
-        controller.Move(
-            verticalVelocity *
-            Time.deltaTime
-        );
-
-        HandleFootsteps(
-            isMoving,
-            isSprinting
-        );
-
+        HandleFootsteps(isMoving, isSprinting);
         UpdateSprintFov(isMoving && isSprinting);
         UpdateHeadBob(isMoving, isSprinting);
     }
 
     // Gentle camera bob in time with the footsteps (visual only)
     private void UpdateHeadBob(bool isMoving, bool isSprinting) {
-        if (playerCamera == null) {
+        if (playerCamera == null)
             return;
-        }
 
         Vector3 targetPosition = cameraStartPosition;
 
         if (isMoving && controller.isGrounded) {
             float stepInterval = isSprinting ? sprintFootstepInterval : walkFootstepInterval;
             float bobHeight = isSprinting ? sprintBobHeight : walkBobHeight;
-
             bobTimer += Time.deltaTime * Mathf.PI / stepInterval;
             targetPosition.y += Mathf.Sin(bobTimer * 2f) * bobHeight * 0.5f;
         } else {
             bobTimer = 0f;
         }
 
-        playerCamera.transform.localPosition = Vector3.Lerp(
-            playerCamera.transform.localPosition,
-            targetPosition,
-            12f * Time.deltaTime
-        );
+        playerCamera.transform.localPosition = Vector3.Lerp(playerCamera.transform.localPosition, targetPosition,12f * Time.deltaTime);
     }
 
     // Widens the view a little while sprinting (visual only)
     private void UpdateSprintFov(bool sprinting) {
-        if (playerCamera == null) {
+        if (playerCamera == null) 
             return;
-        }
 
         float targetFov = sprinting ? normalFov + sprintFovBoost : normalFov;
-
-        playerCamera.fieldOfView = Mathf.Lerp(
-            playerCamera.fieldOfView,
-            targetFov,
-            fovChangeSpeed * Time.deltaTime
-        );
+        playerCamera.fieldOfView = Mathf.Lerp( playerCamera.fieldOfView,targetFov,fovChangeSpeed * Time.deltaTime);
     }
 
     // Play a footstep sound at a steady rhythm while moving
-    private void HandleFootsteps(
-        bool isMoving,
-        bool isSprinting
-    ) {
-        if (!isMoving ||
-            !controller.isGrounded) {
+    private void HandleFootsteps(bool isMoving,bool isSprinting) {
+        if (!isMoving || !controller.isGrounded) {
             footstepTimer = 0f;
             return;
         }
 
-        float interval =
-            isSprinting
-                ? sprintFootstepInterval
-                : walkFootstepInterval;
-
+        float interval = isSprinting ? sprintFootstepInterval : walkFootstepInterval;
         footstepTimer += Time.deltaTime;
 
-        if (footstepTimer < interval) {
+        if (footstepTimer < interval) 
             return;
-        }
 
         footstepTimer = 0f;
-
-        if (Audio.Instance != null) {
-            Audio.Instance.PlayPlayerFootstep(
-                transform
-            );
-        }
+        if (Audio.Instance != null)
+            Audio.Instance.PlayPlayerFootstep(transform);
     }
 }
