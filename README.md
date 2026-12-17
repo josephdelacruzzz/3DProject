@@ -73,4 +73,5 @@ End screen:
 - Stamina and Flashlight cooldown
 
 ## Gameplay Video
-- https://drive.google.com/file/d/1aGaDWeCWiVsBoTuEPE0PsF501i0ZwIwp/view
+- Halfway: https://drive.google.com/file/d/1aGaDWeCWiVsBoTuEPE0PsF501i0ZwIwp/view
+- Final: https://drive.google.com/file/d/1E3ose4J6yftFaS0H9YjzE6KGMeEzy2TB/view
