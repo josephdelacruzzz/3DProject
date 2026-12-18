@@ -7071,20 +7071,14 @@ MonoBehaviour:
   ambientVolume: 0.225
   ambientMinDelay: 12
   ambientMaxDelay: 22
-  houndFootstepMaxDistance: 45
   houndChaseMinDistance: 8
   houndChaseMaxDistance: 28
-  playerFootstepMaxDistance: 1
   doorMaxDistance: 22
   gateMaxDistance: 35
   pickupMaxDistance: 12
   houndChaseVolume: 0.888
   biteVolume: 0.721
   collectOrbVolume: 0.6
-  collectPieceVolume: 0.3
-  collectKeyVolume: 0.5
-  doorOpenVolume: 0.4
-  gateOpenVolume: 0.6
   winClip: {fileID: 8300000, guid: a520104e0699c4233aaf86609b566068, type: 3}
   loseClip: {fileID: 8300000, guid: 3c7bd4bfb332b4c35bab9c57c9731750, type: 3}
 --- !u!1001 &451920373
@@ -11878,6 +11872,10 @@ MonoBehaviour:
   gravity: -20
   walkFootstepInterval: 0.55
   sprintFootstepInterval: 0.35
+  sprintFovBoost: 8
+  fovChangeSpeed: 8
+  walkBobHeight: 0.035
+  sprintBobHeight: 0.06
 --- !u!114 &675243913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28733,6 +28731,7 @@ MonoBehaviour:
   biteScreenDuration: 0.45
   interactionPromptPanel: {fileID: 1764660806}
   interactionPromptText: {fileID: 1146586153}
+  promptFadeTime: 0.15
 --- !u!114 &1697065747
 MonoBehaviour:
   m_ObjectHideFlags: 0
